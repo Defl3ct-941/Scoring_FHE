@@ -4,6 +4,15 @@ Toutes les évolutions notables du projet sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 Chaque entrée est datée ; aucune section « Non publié » n'est laissée dans une version publiée.
 
+## 2026-12-22 — Vidéo de live coding de l'exercice 1
+
+### Ajouté
+
+- `06_video/live_coding/` : script qui génère une vidéo de live coding animée et sous-titrée ;
+  les sorties de terminal viennent du vrai `fhe-cli`.
+- `06_video/videos/live_coding_ex1_cesar.mp4` (5 min 31, sans voix), sous-titres `.srt` et texte
+  de voix off minuté.
+
 ## 2026-11-14 — fhe-cli 1.5.1, capsules vidéo et poster : formulations défendables
 
 ### Modifié
