@@ -81,8 +81,8 @@ ouverte par l'auteur lui-même (aucun identifiant transmis à l'IA).
 | Vidéos Introduction, Rappels, FHE, PRESENTATION FYC, gabarits PowerPoint, `SCRIPT_VIDEO_CAS_PRATIQUE.md` | À préciser par les auteurs | Contenu en place avant le 8/11/2026 |
 | `CONDUCTEURS_CAPSULES.md` (trames des 8 capsules) | Généré | Plans des vidéos à enregistrer par les auteurs |
 | Corrections du script du cas pratique et des gabarits | Assisté | Chiffres v2, formulations |
-| Vidéo de live coding de l'exercice 1 (`live_coding_ex1_cesar.mp4`, sous-titres, texte de voix off) et son générateur (`live_coding/moteur.py`, `ex1_cesar.py`) | Généré | Animation expliquant la correction pas à pas ; les sorties de terminal viennent du vrai fhe-cli. Non publiée à la date de cette notice |
-| Voix off de cette vidéo | Prévu | Lecture du texte par un clone de la voix de Thomas GRUNDSZTEJN (VoxCPM2, en local) |
+| Vidéo de live coding de l'exercice 1 (`live_coding_ex1_cesar.mp4`, sous-titres, texte de voix off) et son générateur (`live_coding/moteur.py`, `ex1_cesar.py`) | Généré | Animation expliquant la correction pas à pas ; les sorties de terminal viennent du vrai fhe-cli. Non publiées à la date de cette notice |
+| Version avec voix off (`live_coding_ex1_cesar_voix.mp4` et sous-titres) | Généré | Texte écrit par l'IA, lu par un clone de la voix de Thomas GRUNDSZTEJN (VoxCPM2, en local, à sa demande) |
 
 ### Dépôt et documents annexes
 
@@ -102,7 +102,7 @@ chaque auteur.
 
 - Les mesures de performance proviennent de l'exécution du code, pas de l'IA.
 - Les enregistrements de voix et de visage des auteurs ne sont pas générés,
-  sauf la voix off clonée indiquée ci-dessus.
+  sauf la voix off clonée de la vidéo de live coding (voir « Vidéos »).
 - Les choix pédagogiques finaux et la validation des contenus reviennent aux
   auteurs.
 
