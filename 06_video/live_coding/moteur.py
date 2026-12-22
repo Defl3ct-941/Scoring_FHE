@@ -6,6 +6,7 @@ Une scène est un dict ; voir ex1_cesar.py pour un exemple complet. Usage :
 """
 
 import subprocess
+import wave
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -14,7 +15,7 @@ from pygments.token import Comment, Keyword, Name, Number, Operator, String, Tok
 
 ICI = Path(__file__).resolve().parent
 FONTS = ICI.parents[1] / "05_poster" / "assets" / "fonts"
-W, H, FPS = 1920, 1080, 30
+W, H, FPS, HZ = 1920, 1080, 30, 48000
 
 # Charte du projet (mêmes valeurs que build_pptx.py)
 NAVY, NAVY_2, LIGHT, TEAL, GRAY, WHITE = "#0B132B", "#1C2541", "#F4F6F8", "#5BC0BE", "#6B7A8F", "#FFFFFF"
@@ -257,8 +258,22 @@ def edit_frames(old, new, t0):
     return out, t
 
 
-def build(scenes, title, out_mp4):
-    """Calcule la timeline puis envoie les images à ffmpeg ; écrit aussi .srt et le script."""
+def lire_wav(chemin):
+    with wave.open(str(chemin)) as w:
+        assert (w.getnchannels(), w.getsampwidth(), w.getframerate()) == (1, 2, HZ), f"{chemin} : WAV mono 16 bits 48 kHz attendu"
+        return w.readframes(w.getnframes())
+
+
+def build(scenes, title, out_mp4, voix=None):
+    """Calcule la timeline puis envoie les images à ffmpeg ; écrit aussi le .srt.
+
+    voix : dossier contenant 01.wav, 02.wav... (un par sous-titre) ; l'image se cale alors sur la voix.
+    """
+    clips = []
+    if voix:
+        n = sum(len(sc.get("captions", [])) for sc in scenes)
+        clips = [lire_wav(Path(voix) / f"{i:02d}.wav") for i in range(1, n + 1)]
+    durees = iter([len(c) / 2 / HZ + 0.45 for c in clips])
     timeline = []  # (t_debut, t_fin, fonction_etat(t))
     subs = []
     t = 0.0
@@ -267,8 +282,9 @@ def build(scenes, title, out_mp4):
         caps = sc.get("captions", [])
         cap_times, tc = [], t
         for c in caps:
-            cap_times.append((tc, tc + cap_duration(c), c))
-            tc += cap_duration(c)
+            dt = next(durees) if voix else cap_duration(c)
+            cap_times.append((tc, tc + dt, c))
+            tc += dt
         common = dict(title=title, step=sc.get("step", ""), panel=sc.get("panel"))
         start = t
         if sc["kind"] == "editor":
@@ -302,10 +318,21 @@ def build(scenes, title, out_mp4):
         t = end
 
     total = t
+    audio_in, audio_out = [], []
+    if voix:
+        piste = bytearray(int(total * HZ + HZ) * 2)
+        for (a, _, _), clip in zip(subs, clips):
+            i = int((a + 0.15) * HZ) * 2
+            piste[i:i + len(clip)] = clip
+        piste_wav = out_mp4.with_suffix(".tmp.wav")
+        with wave.open(str(piste_wav), "wb") as w:
+            w.setnchannels(1), w.setsampwidth(2), w.setframerate(HZ)
+            w.writeframes(piste)
+        audio_in, audio_out = ["-i", str(piste_wav)], ["-c:a", "aac", "-b:a", "160k", "-shortest"]
     proc = subprocess.Popen(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-         "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-         "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out_mp4)],
+         "-r", str(FPS), "-i", "-", *audio_in, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+         "-pix_fmt", "yuv420p", "-movflags", "+faststart", *audio_out, str(out_mp4)],
         stdin=subprocess.PIPE)
     cache_key, cache_img = None, None
     seg = 0
@@ -343,7 +370,10 @@ def build(scenes, title, out_mp4):
             cache_key, cache_img = key, render(st)
         proc.stdin.write(cache_img)
     proc.stdin.close()
-    proc.wait()
+    if proc.wait():
+        raise RuntimeError("ffmpeg a échoué")
+    if voix:
+        piste_wav.unlink()
 
     def ts(x):
         ms = int(round(x * 1000))

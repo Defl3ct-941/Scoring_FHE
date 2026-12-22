@@ -289,8 +289,35 @@ scenes = [
         ]),
 ]
 
+# Prononciation : le texte lu diffère du sous-titre pour le code et les sigles.
+PARLE = [
+    ("fhe-cli check ex1", "F H E C L I, tchèque, exercice un"), ("fhe-cli", "F H E C L I"),
+    ("caesar_encrypt", "césar encrypte"), ("caesar_decrypt", "césar décrypte"), ("_shift_char", "chifte car"),
+    ("NotImplementedError", "Note Implémentède Error"), ("I AM NOT DONE", "aïe ame note donne"),
+    ("islower", "iz lower"), ("isupper", "iz upper"), ("ord(c)", "ord de c"), ("shift", "chifte"),
+    ("join", "djoïne"), ("CKKS", "C K K S"), ("XOR", "X or"), ("else", "elsse"),
+    ("dbgh", "D B G H"), ("dbgé", "D B G é"), ("« ", ""), (" »", ""),
+]
+
+
+def parle(texte):
+    for a, b in PARLE:
+        texte = texte.replace(a, b)
+    return texte
+
+
 if __name__ == "__main__":
-    total, subs = build(scenes, TITRE, SORTIE)
+    # --textes DOSSIER : écrit 01.txt, 02.txt... à faire lire ; --voix DOSSIER : monte avec 01.wav, 02.wav...
+    option, dossier = (sys.argv[1:] + [None, None])[:2]
+    if option == "--textes":
+        Path(dossier).mkdir(parents=True, exist_ok=True)
+        for n, c in enumerate((c for sc in scenes for c in sc.get("captions", [])), 1):
+            (Path(dossier) / f"{n:02d}.txt").write_text(parle(c) + "\n", encoding="utf-8")
+        sys.exit()
+    if option == "--voix":
+        SORTIE = SORTIE.with_name(SORTIE.stem + "_voix.mp4")
+        scenes[-1]["slide"]["subtitle"] += "\nVoix de synthèse, clonée avec l'accord du locuteur."
+    total, subs = build(scenes, TITRE, SORTIE, voix=dossier)
     script = SORTIE.with_name(SORTIE.stem + "_voix_off.md")
     lignes = [f"# Voix off : {TITRE}\n", f"Durée : {int(total) // 60} min {int(total) % 60:02d} s. "
               "Texte identique aux sous-titres, minuté, pour enregistrer la voix off.\n"]
