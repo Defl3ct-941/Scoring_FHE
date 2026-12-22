@@ -1,0 +1,1 @@
+En résumé, chaque vérification correspond à une ligne précise de la correction.

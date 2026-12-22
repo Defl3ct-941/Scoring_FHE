@@ -1,0 +1,1 @@
+Tout le reste, espaces, ponctuation, chiffres, est renvoyé sans modification. On écrit ici iz lower et iz upper, la version la plus intuitive. On va voir que c'est un piège.

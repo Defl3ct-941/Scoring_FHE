@@ -1,0 +1,1 @@
+Les deux concernent les caractères qui ne sont pas des lettres de A à Z : café est devenu D B G H au lieu de D B G é.

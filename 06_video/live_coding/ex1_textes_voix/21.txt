@@ -1,0 +1,1 @@
+Enfin, on rajoute la base et chr retransforme la position en caractère.

@@ -1,0 +1,1 @@
+On remplace iz lower par une comparaison explicite : a inférieur ou égal à c, inférieur ou égal à z.

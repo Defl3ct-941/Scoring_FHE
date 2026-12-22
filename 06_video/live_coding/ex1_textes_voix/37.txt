@@ -1,0 +1,1 @@
+Le vecteur connu valide la formule et djoïne, l'inverse valide le déchiffrement par moins chifte, et le modulo gère à la fois le bouclage et les décalages négatifs ou grands.

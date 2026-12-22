@@ -1,0 +1,1 @@
+Le cœur du chiffrement tient en une ligne. ord de c moins base donne la position de la lettre, de 0 à 25.

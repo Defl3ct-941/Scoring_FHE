@@ -1,0 +1,1 @@
+Mais l'addition modulaire se retrouve dans Paillier, où elle se fait sur des données chiffrées : multiplier deux chiffrés donne un chiffré de la somme des messages.

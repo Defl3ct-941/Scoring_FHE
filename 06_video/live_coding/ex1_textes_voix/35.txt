@@ -1,0 +1,1 @@
+Comparons avec la solution de référence : même fonction auxiliaire, même comparaison explicite, même formule modulo 26, même déchiffrement par moins chifte.

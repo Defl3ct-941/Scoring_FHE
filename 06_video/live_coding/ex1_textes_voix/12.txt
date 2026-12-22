@@ -1,0 +1,1 @@
+Il faut d'abord savoir si c est une lettre, et dans quelle casse.

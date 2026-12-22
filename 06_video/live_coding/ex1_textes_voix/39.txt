@@ -1,0 +1,1 @@
+Attention : César n'est pas un chiffrement sûr. Il n'existe que 26 décalages, on peut tous les essayer en un instant.

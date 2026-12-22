@@ -1,0 +1,1 @@
+La cause : iz lower renvoie True pour é, qui est une minuscule au sens d'Unicode. Notre code l'a donc décalé comme une lettre ordinaire.

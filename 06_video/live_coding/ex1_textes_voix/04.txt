@@ -1,0 +1,1 @@
+Pourquoi commencer par César ? Parce que l'arithmétique modulaire est à la base de Paillier et de C K K S, les schémas étudiés ensuite.

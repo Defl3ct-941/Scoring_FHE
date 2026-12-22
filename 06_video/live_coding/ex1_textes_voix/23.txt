@@ -1,0 +1,1 @@
+Pour déchiffrer, on décale dans l'autre sens. Plutôt que de recopier la logique, on appelle césar encrypte avec moins chifte.
