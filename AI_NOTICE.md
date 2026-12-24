@@ -82,8 +82,7 @@ ouverte par l'auteur lui-même (aucun identifiant transmis à l'IA).
 | `CONDUCTEURS_CAPSULES.md` (trames des 8 capsules) | Généré | Plans des vidéos à enregistrer par les auteurs |
 | Corrections du script du cas pratique et des gabarits | Assisté | Chiffres v2, formulations |
 | Vidéos de live coding des exercices 1 à 10 de fhe-cli (`live_coding_exN_*.mp4`, sous-titres, textes de voix off) et leur générateur (`live_coding/`) | Généré | Animations expliquant chaque correction pas à pas ; les sorties de terminal viennent du vrai fhe-cli 1.5.1. Non publiées à la date de cette notice |
-| Voix off de l'exercice 1 (`live_coding_ex1_cesar_voix.mp4`) | Généré | Texte écrit par l'IA, lu par un clone de la voix de Thomas GRUNDSZTEJN (VoxCPM2, en local, à sa demande) |
-| Voix off des exercices 2 à 10 | Prévu | Même procédé que pour l'exercice 1 |
+| Versions avec voix off des exercices 1 à 10 (`live_coding_exN_*_voix.mp4`) | Généré | Texte écrit par l'IA, lu par un clone de la voix de Thomas GRUNDSZTEJN (VoxCPM2, en local, à partir de son propre enregistrement et à sa demande). La dernière image porte la mention « Voix de synthèse, clonée avec l'accord du locuteur » |
 
 ### Dépôt et documents annexes
 
