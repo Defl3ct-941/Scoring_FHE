@@ -1,0 +1,1 @@
+L'énoncé donne les propriétés. On va surtout comprendre pourquoi elles fonctionnent.

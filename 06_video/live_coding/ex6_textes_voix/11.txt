@@ -1,0 +1,1 @@
+La clé publique est validée. Les deux autres vérifications cherchent lamme et mu, qui n'existent pas encore : c'est attendu.

@@ -1,0 +1,1 @@
+Paillier ne traite que des entiers. Un vrai score utilise des nombres à virgule : revenus, ratios, poids décimaux.

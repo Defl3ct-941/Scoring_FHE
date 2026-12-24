@@ -1,0 +1,1 @@
+C'est aussi ce qui le rend dangereux quand on réutilise une clé. L'exercice va nous le faire démontrer.

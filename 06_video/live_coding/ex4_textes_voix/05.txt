@@ -1,0 +1,1 @@
+L'énoncé donne l'algorithme : on lit l'exposant bit par bit, et on réduit modulo mode à chaque étape.

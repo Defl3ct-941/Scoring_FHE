@@ -1,0 +1,1 @@
+Vérifions avec 4 puissance 13 modulo 497. Les bits de 13, en partant de la droite, sont 1, 0, 1, 1.

@@ -1,0 +1,95 @@
+1
+00:00:00,000 --> 00:00:08,533
+Dans cette vidéo, on résout pas à pas l'exercice 9 de fhe-cli : un score bancaire calculé sur des données chiffrées.
+
+2
+00:00:08,533 --> 00:00:18,067
+C'est la synthèse du module Paillier, et le scénario de notre projet : calculer un score de crédit sans voir les données du client.
+
+3
+00:00:18,067 --> 00:00:26,800
+Le score est une somme pondérée : le revenu, l'endettement et les incidents ont chacun un poids, et on ajoute un biais.
+
+4
+00:00:26,800 --> 00:00:34,667
+L'énoncé donne cinq étapes. Tout l'outillage des exercices précédents est fourni : il reste à l'assembler.
+
+5
+00:00:34,667 --> 00:00:43,133
+On lance les vérifications : trois, toutes en échec. Chacune compare notre résultat au même score calculé en clair.
+
+6
+00:00:43,133 --> 00:00:49,267
+Étape 1 : on chiffre chaque donnée du client, avec un nouvel aléa à chaque fois.
+
+7
+00:00:49,267 --> 00:00:57,333
+Étape 2 : on multiplie chaque chiffré par son poids. Les poids du modèle sont connus en clair par le serveur.
+
+8
+00:00:57,333 --> 00:01:02,133
+À partir d'ici, le calcul ne manipule plus que des chiffrés.
+
+9
+00:01:02,133 --> 00:01:08,467
+On part du biais, puis on ajoute chaque terme avec notre addition sur les chiffrés.
+
+10
+00:01:08,467 --> 00:01:13,867
+Et on ne déchiffre qu'une seule fois, à la fin : uniquement le score.
+
+11
+00:01:13,867 --> 00:01:19,000
+Zéro sur trois, et des résultats sans rapport avec ceux attendus.
+
+12
+00:01:19,000 --> 00:01:24,733
+Le biais est un nombre en clair, mais notre addition attend deux chiffrés.
+
+13
+00:01:24,733 --> 00:01:33,467
+Python ne signale rien, car un chiffré est aussi un simple entier. C'est à nous de ne jamais mélanger clair et chiffré.
+
+14
+00:01:33,467 --> 00:01:39,800
+On chiffre donc le biais avant de commencer la somme : c'est l'étape 3 de l'énoncé.
+
+15
+00:01:39,800 --> 00:01:51,000
+L'aléa vaut 1, donc rien n'est vraiment caché. C'est acceptable ici, car le biais est public, mais il ne faudrait jamais le faire avec une donnée du client.
+
+16
+00:01:51,000 --> 00:01:57,133
+Toutes les vérifications passent. Il reste à retirer la ligne « I AM NOT DONE ».
+
+17
+00:01:57,133 --> 00:02:01,733
+On supprime cette ligne pour déclarer l'exercice terminé.
+
+18
+00:02:01,733 --> 00:02:06,867
+L'exercice est résolu, et la solution de référence est débloquée.
+
+19
+00:02:07,148 --> 00:02:16,548
+La solution de référence est identique : chiffrer, pondérer, additionner à partir du biais chiffré, et déchiffrer une seule fois.
+
+20
+00:02:16,976 --> 00:02:25,443
+En résumé : le score calculé sur les chiffrés est exactement égal au score calculé en clair, même s'il est négatif.
+
+21
+00:02:25,443 --> 00:02:36,910
+Une nuance : les vérifications ne contrôlent que le résultat. Tout déchiffrer avant de calculer passerait aussi. C'est à nous de respecter la règle de l'énoncé.
+
+22
+00:02:36,910 --> 00:02:45,843
+Dans l'exercice, une seule fonction joue les deux rôles. Dans un vrai déploiement, la clé privée resterait chez le client.
+
+23
+00:02:45,843 --> 00:02:54,176
+Le serveur recevrait des chiffrés, calculerait, et renverrait un score chiffré, que seul le client pourrait lire.
+
+24
+00:02:54,176 --> 00:03:01,243
+Paillier ne traite que des entiers. Dans l'exercice 10, on passe aux nombres réels, avec CKKS.

@@ -1,0 +1,1 @@
+On lance d'abord les vérifications : quatre, toutes en échec, puisque rien n'est encore écrit.

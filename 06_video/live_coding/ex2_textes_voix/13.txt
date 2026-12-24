@@ -1,0 +1,1 @@
+Deux vérifications sur quatre. L'attaque fonctionne, mais l'aller-retour et la répétition de la clé échouent.

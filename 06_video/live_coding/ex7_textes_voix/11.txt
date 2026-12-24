@@ -1,0 +1,1 @@
+Il reste 1 plus m fois lamme fois n. La fonction L enlève le 1 et divise par n.

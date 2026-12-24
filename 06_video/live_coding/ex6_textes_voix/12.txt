@@ -1,0 +1,1 @@
+Avancer par petites étapes permet de savoir tout de suite d'où vient une erreur.

@@ -1,0 +1,103 @@
+1
+00:00:00,000 --> 00:00:07,400
+Dans cette vidéo, on résout pas à pas l'exercice 6 de fhe-cli : générer une paire de clés Paillier.
+
+2
+00:00:07,400 --> 00:00:15,867
+Le chiffrement de Paillier date de 1999. Sa force : on peut additionner deux messages chiffrés sans les déchiffrer.
+
+3
+00:00:15,867 --> 00:00:21,467
+C'est ce qu'il faut pour un score de crédit, qui est une somme pondérée.
+
+4
+00:00:21,467 --> 00:00:27,867
+On part de deux nombres premiers, p et q. L'énoncé donne les formules des deux clés.
+
+5
+00:00:27,867 --> 00:00:32,667
+La clé publique sert à chiffrer, la clé privée à déchiffrer.
+
+6
+00:00:32,667 --> 00:00:37,933
+On lance les vérifications : trois, toutes en échec pour l'instant.
+
+7
+00:00:38,261 --> 00:00:44,128
+On commence par la clé publique. n est le produit des deux nombres premiers.
+
+8
+00:00:44,128 --> 00:00:53,261
+Le multiplier est facile. Retrouver p et q à partir de n est réputé très difficile quand n est grand : la sécurité en dépend.
+
+9
+00:00:53,261 --> 00:01:02,394
+g vaut n plus 1, le choix le plus simple. Et on garde n au carré, car les calculs sur les chiffrés se font modulo n au carré.
+
+10
+00:01:02,394 --> 00:01:08,061
+Pour tester tout de suite, on renvoie provisoirement une clé privée vide.
+
+11
+00:01:08,061 --> 00:01:16,994
+La clé publique est validée. Les deux autres vérifications cherchent lam et mu, qui n'existent pas encore : c'est attendu.
+
+12
+00:01:16,994 --> 00:01:23,128
+Avancer par petites étapes permet de savoir tout de suite d'où vient une erreur.
+
+13
+00:01:23,128 --> 00:01:30,128
+Côté privé, lam est le produit de p moins 1 par q moins 1 : c'est l'indicatrice d'Euler de n.
+
+14
+00:01:30,128 --> 00:01:37,861
+Pour la calculer, il faut connaître p et q. C'est pour cela que ces deux nombres doivent rester secrets.
+
+15
+00:01:37,861 --> 00:01:44,461
+mu est l'inverse de lam modulo n. On réutilise directement la fonction de l'exercice 5.
+
+16
+00:01:44,461 --> 00:01:50,194
+Il servira à annuler le facteur lam qui apparaît pendant le déchiffrement.
+
+17
+00:01:50,194 --> 00:01:55,528
+Exemple avec 61 et 53 : n vaut 3233, lam vaut 3120, et mu vaut 2718.
+
+18
+00:01:55,528 --> 00:02:01,661
+Toutes les vérifications passent. Il reste à retirer la ligne « I AM NOT DONE ».
+
+19
+00:02:01,661 --> 00:02:06,261
+On supprime cette ligne pour déclarer l'exercice terminé.
+
+20
+00:02:06,261 --> 00:02:11,394
+L'exercice est résolu, et la solution de référence est débloquée.
+
+21
+00:02:11,615 --> 00:02:19,215
+La solution de référence est identique : les quatre formules de l'énoncé, puis les deux dictionnaires.
+
+22
+00:02:19,215 --> 00:02:26,482
+En résumé : n, g et n au carré sont publics. lam et mu, qui dépendent de p et q, restent secrets.
+
+23
+00:02:26,482 --> 00:02:37,149
+L'article d'origine utilise le plus petit commun multiple à la place de ce produit. Avec g égal à n plus 1, le déchiffrement donne le même résultat.
+
+24
+00:02:37,149 --> 00:02:46,549
+Dans notre scénario de scoring, le client garde la clé privée. Le serveur ne reçoit que la clé publique et des données chiffrées.
+
+25
+00:02:46,549 --> 00:02:54,149
+Attention, les nombres premiers de l'exercice sont minuscules. En pratique, n fait au moins 2048 bits.
+
+26
+00:02:54,149 --> 00:02:59,415
+Dans l'exercice 7, on utilise ces clés pour chiffrer et déchiffrer.

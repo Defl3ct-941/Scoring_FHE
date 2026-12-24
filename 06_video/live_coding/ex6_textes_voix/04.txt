@@ -1,0 +1,1 @@
+On part de deux nombres premiers, p et q. L'énoncé donne les formules des deux clés.

@@ -1,0 +1,1 @@
+La cause : zip s'arrête à la fin de la suite la plus courte. Avec une clé de 6 octets, un message de 11 octets est coupé.

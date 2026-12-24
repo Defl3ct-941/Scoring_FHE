@@ -1,0 +1,1 @@
+Fernette chiffre des octets. On convertit donc la chaîne avec enncode avant de chiffrer.

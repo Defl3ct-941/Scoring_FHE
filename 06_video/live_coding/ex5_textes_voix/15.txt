@@ -1,0 +1,1 @@
+Trois sur quatre. La dernière vérification demande l'inverse de 6 modulo 9, qui n'existe pas.

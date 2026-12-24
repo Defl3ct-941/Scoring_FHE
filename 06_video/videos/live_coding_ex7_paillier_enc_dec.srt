@@ -1,0 +1,99 @@
+1
+00:00:00,000 --> 00:00:07,533
+Dans cette vidéo, on résout pas à pas l'exercice 7 de fhe-cli : chiffrer et déchiffrer avec Paillier.
+
+2
+00:00:07,533 --> 00:00:14,867
+Les clés de l'exercice 6 sont prêtes. On chiffre maintenant un nombre entier, puis on le retrouve.
+
+3
+00:00:14,867 --> 00:00:23,467
+Le chiffrement utilise un nombre aléatoire, r. Grâce à lui, le même message donne un chiffré différent à chaque fois.
+
+4
+00:00:23,467 --> 00:00:33,267
+Autre point important : un score peut être négatif. Par convention, les valeurs au-dessus de n sur 2 représentent des nombres négatifs.
+
+5
+00:00:33,267 --> 00:00:38,533
+On lance les vérifications : trois, toutes en échec pour l'instant.
+
+6
+00:00:38,861 --> 00:00:43,194
+On ramène d'abord le message entre zéro et n moins 1.
+
+7
+00:00:43,194 --> 00:00:54,461
+1 plus m fois n porte le message. C'est g puissance m, modulo n au carré, mais sans calculer de puissance : c'est l'intérêt d'avoir choisi g égal à n plus 1.
+
+8
+00:00:54,461 --> 00:01:00,594
+On multiplie par r puissance n : c'est le masque aléatoire qui cache le message.
+
+9
+00:01:00,594 --> 00:01:07,261
+On utilise le pow de Python, qui fait le même calcul que notre fonction de l'exercice 4.
+
+10
+00:01:07,261 --> 00:01:15,394
+Pour déchiffrer, on élève le chiffré à la puissance lam. L'aléa disparaît : sa contribution devient égale à 1.
+
+11
+00:01:15,394 --> 00:01:21,328
+Il reste 1 plus m fois lam fois n. La fonction L enlève le 1 et divise par n.
+
+12
+00:01:21,328 --> 00:01:27,061
+On obtient m fois lam. On multiplie par mu, son inverse, et on retrouve m.
+
+13
+00:01:27,061 --> 00:01:31,794
+Deux sur trois. On attendait moins 5, on obtient 1 022 112.
+
+14
+00:01:31,794 --> 00:01:38,061
+Le calcul est pourtant juste : modulo n, moins 5 et n moins 5 sont le même nombre.
+
+15
+00:01:38,061 --> 00:01:43,328
+Il manque la convention de l'énoncé pour lire les nombres négatifs.
+
+16
+00:01:43,328 --> 00:01:49,128
+Si m dépasse la moitié de n, on retire n, et on retrouve le nombre négatif.
+
+17
+00:01:49,128 --> 00:01:59,661
+Cela fixe une limite : les valeurs manipulées doivent rester entre moins n sur 2 et n sur 2. Avec un vrai n de 2048 bits, on a largement la place.
+
+18
+00:01:59,661 --> 00:02:05,794
+Toutes les vérifications passent. Il reste à retirer la ligne « I AM NOT DONE ».
+
+19
+00:02:05,794 --> 00:02:10,394
+On supprime cette ligne pour déclarer l'exercice terminé.
+
+20
+00:02:10,394 --> 00:02:15,528
+L'exercice est résolu, et la solution de référence est débloquée.
+
+21
+00:02:15,749 --> 00:02:24,415
+La solution de référence est identique : la formule de chiffrement, celle de déchiffrement, et la correction du signe.
+
+22
+00:02:24,415 --> 00:02:34,815
+En résumé : le message est caché par un masque aléatoire, la clé privée retire ce masque, et une convention permet de lire les nombres négatifs.
+
+23
+00:02:34,815 --> 00:02:43,015
+L'aléa est essentiel : sans lui, deux clients avec le même revenu auraient le même chiffré, et cela se verrait.
+
+24
+00:02:43,015 --> 00:02:52,015
+Regardez où se trouve le message : dans l'exposant de g. Or, multiplier deux puissances, c'est additionner leurs exposants.
+
+25
+00:02:52,015 --> 00:02:58,549
+C'est toute l'idée du chiffrement homomorphe de Paillier, et le sujet de l'exercice 8.

@@ -1,0 +1,1 @@
+Deux opérations : additionner deux chiffrés, et multiplier un chiffré par un nombre en clair.

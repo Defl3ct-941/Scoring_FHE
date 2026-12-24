@@ -1,0 +1,1 @@
+Il n'existe que si a et mode n'ont aucun diviseur commun, à part 1.

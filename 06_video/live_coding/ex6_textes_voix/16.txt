@@ -1,0 +1,1 @@
+Il servira à annuler le facteur lamme qui apparaît pendant le déchiffrement.

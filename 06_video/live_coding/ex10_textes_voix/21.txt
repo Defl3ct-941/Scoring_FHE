@@ -1,0 +1,1 @@
+Comme dans l'exercice 9, une seule fonction joue le client et le serveur. Dans la démo du projet, le client garde la clé secrète et n'envoie qu'un contexte public.

@@ -1,0 +1,1 @@
+1 plus m fois n porte le message. C'est g puissance m, modulo n au carré, mais sans calculer de puissance : c'est l'intérêt d'avoir choisi g égal à n plus 1.

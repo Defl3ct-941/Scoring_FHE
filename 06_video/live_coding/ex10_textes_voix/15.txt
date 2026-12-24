@@ -1,0 +1,1 @@
+Le résultat n'est pas exactement moins 29 virgule 5, mais il en est très proche. C K K S ajoute un petit bruit, nécessaire à la sécurité.

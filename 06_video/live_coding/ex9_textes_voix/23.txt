@@ -1,0 +1,1 @@
+Le serveur recevrait des chiffrés, calculerait, et renverrait un score chiffré, que seul le client pourrait lire.

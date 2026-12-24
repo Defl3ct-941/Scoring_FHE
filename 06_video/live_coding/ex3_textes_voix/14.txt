@@ -1,0 +1,1 @@
+On copie donc le token dans un baïte arraï, qui est modifiable, on inverse le premier octet, et on reconvertit en baïtse.

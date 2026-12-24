@@ -1,0 +1,1 @@
+Les clés de l'exercice 6 sont prêtes. On chiffre maintenant un nombre entier, puis on le retrouve.

@@ -1,0 +1,1 @@
+Une nuance : les vérifications ne contrôlent que le résultat. Tout déchiffrer avant de calculer passerait aussi. C'est à nous de respecter la règle de l'énoncé.

@@ -1,0 +1,1 @@
+On remplace le reste par a moins le quotient fois b, et on regroupe. Le coefficient de a devient y un, celui de b devient x un moins le quotient fois y un.

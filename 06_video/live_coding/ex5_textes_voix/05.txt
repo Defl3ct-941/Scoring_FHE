@@ -1,0 +1,1 @@
+On l'obtient avec l'algorithme d'Euclide étendu. En plus du PGCD, il calcule deux coefficients, x et y, dits de Bézout.

@@ -1,0 +1,1 @@
+Pour la calculer, il faut connaître p et q. C'est pour cela que ces deux nombres doivent rester secrets.

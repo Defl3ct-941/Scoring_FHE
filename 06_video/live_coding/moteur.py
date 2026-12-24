@@ -33,7 +33,7 @@ F_PANEL_T = font("Roboto-700", 32)
 F_PANEL = font("Roboto-400", 27)
 F_PANEL_M = font("RobotoMono-500", 24)
 F_SUB = font("Roboto-500", 32)
-F_CODE = font("RobotoMono-400", 25)
+F_CODE = font("RobotoMono-400", 24)
 F_TAB = font("Roboto-400", 22)
 F_BIG = font("Roboto-900", 72)
 F_MED = font("Roboto-400", 36)
@@ -43,6 +43,7 @@ PANEL_X0, PANEL_W = 1320, 560
 LINE_H = 35
 MAX_LINES = (CODE_H - 60) // LINE_H
 MAX_TERM = (CODE_H - 70) // (LINE_H - 2)
+MAX_COLS, TERM_COLS = 80, 84  # colonnes visibles dans l'éditeur et dans le terminal
 
 COLORS = [
     (String.Doc, "#94E2D5"), (String, OK), (Comment, ED_GUTTER), (Keyword.Constant, "#FAB387"),
@@ -152,7 +153,7 @@ def draw_editor(d, st):
     cur_line = text[:cur].count("\n")
     cur_col = cur - (text.rfind("\n", 0, cur) + 1)
     cw = d.textlength("M", font=F_CODE)
-    x_code = CODE_X0 + 95
+    x_code = CODE_X0 + 86
     for row in range(MAX_LINES):
         i = top + row
         if i >= len(lines):
@@ -163,7 +164,12 @@ def draw_editor(d, st):
             d.rectangle([CODE_X0 + 80, y - 3, CODE_X0 + CODE_W - 10, y + LINE_H - 5], fill=ED_FOCUS)
         d.text((CODE_X0 + 70, y), str(i + 1), font=F_CODE, fill=ED_GUTTER, anchor="ra")
         x = x_code
+        reste = MAX_COLS
         for color, part in lines[i]:
+            if len(raw) > MAX_COLS and len(part) >= reste:  # ligne trop longue : coupée, avec un repère
+                part = part[:reste - 1] + "…" if reste else ""
+            reste -= len(part)
+            part = part.replace("ᵢ", "i")  # absent de Roboto Mono
             d.text((x, y), part, font=F_CODE, fill=color)
             x += cw * len(part)
         if i == cur_line and st["blink"]:
@@ -300,7 +306,7 @@ def build(scenes, title, out_mp4, voix=None):
                 editor["text"], editor["cursor"] = new, f[-1][2]
                 te += 0.6
             end = max(tc, te + 1.2, t + sc.get("min", 0))
-            snap = dict(editor, focus=sc.get("focus", []), kind="editor", **common)
+            snap = dict(editor, focus=sc.get("focus", []), top_hint=sc.get("top", 40), kind="editor", **common)
             init = before
             timeline.append((start, end, snap, frames, init))
         elif sc["kind"] == "terminal":
@@ -353,7 +359,7 @@ def build(scenes, title, out_mp4, voix=None):
             else:
                 st.update(text=init[0], cursor=init[1])
             line = st["text"][:st["cursor"]].count("\n")
-            st["top"] = max(0, min(base.get("top_hint", 40), line - 2), line - MAX_LINES + 3)
+            st["top"] = max(0, min(base["top_hint"], line - 2), line - MAX_LINES + 3)
             key = (seg, st["text"], st["cursor"], st["blink"], sub)
         elif base["kind"] == "terminal":
             n_typed = sum(1 for tt, _ in base["typed"] if tt <= now)

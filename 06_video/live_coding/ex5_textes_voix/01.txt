@@ -1,0 +1,1 @@
+Dans cette vidéo, on résout pas à pas l'exercice 5 de F H E C L I : le PGCD étendu et l'inverse modulaire.

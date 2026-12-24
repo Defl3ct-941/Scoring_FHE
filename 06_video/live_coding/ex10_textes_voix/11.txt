@@ -1,0 +1,1 @@
+Étape 3 : on déchiffre le résultat et on le renvoie.

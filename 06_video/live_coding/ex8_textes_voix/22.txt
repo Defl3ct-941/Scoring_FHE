@@ -1,0 +1,1 @@
+En résumé : le produit des chiffrés additionne les messages, et la puissance les multiplie par un nombre connu.

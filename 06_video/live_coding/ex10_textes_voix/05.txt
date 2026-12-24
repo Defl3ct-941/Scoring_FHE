@@ -1,0 +1,1 @@
+Le contexte est fourni. Il fixe la taille des polynômes, le budget de calcul, et la précision des nombres réels.

@@ -1,0 +1,1 @@
+Le chiffrement de Paillier date de 1999. Sa force : on peut additionner deux messages chiffrés sans les déchiffrer.

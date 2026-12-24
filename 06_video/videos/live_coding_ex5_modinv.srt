@@ -1,0 +1,103 @@
+1
+00:00:00,000 --> 00:00:07,600
+Dans cette vidéo, on résout pas à pas l'exercice 5 de fhe-cli : le PGCD étendu et l'inverse modulaire.
+
+2
+00:00:07,600 --> 00:00:16,733
+Pour déchiffrer, Paillier a besoin de diviser modulo n. Or, modulo un nombre, on ne divise pas : on multiplie par un inverse.
+
+3
+00:00:16,733 --> 00:00:22,000
+L'inverse de a est le nombre x tel que a fois x donne 1 modulo mod.
+
+4
+00:00:22,000 --> 00:00:27,200
+Il n'existe que si a et mod n'ont aucun diviseur commun, à part 1.
+
+5
+00:00:27,200 --> 00:00:35,933
+On l'obtient avec l'algorithme d'Euclide étendu. En plus du PGCD, il calcule deux coefficients, x et y, dits de Bézout.
+
+6
+00:00:35,933 --> 00:00:41,267
+On lance les vérifications : quatre, toutes en échec pour l'instant.
+
+7
+00:00:41,648 --> 00:00:47,381
+Cas d'arrêt : si b vaut zéro, le PGCD est a, avec les coefficients 1 et 0.
+
+8
+00:00:47,381 --> 00:00:53,848
+Sinon, on applique Euclide : le PGCD de a et b est celui de b et du reste de a par b.
+
+9
+00:00:53,848 --> 00:01:01,048
+L'appel récursif donne les coefficients pour ce couple plus petit. Il faut les ramener à a et b.
+
+10
+00:01:01,048 --> 00:01:11,781
+On remplace le reste par a moins le quotient fois b, et on regroupe. Le coefficient de a devient y1, celui de b devient x1 moins le quotient fois y1.
+
+11
+00:01:11,781 --> 00:01:17,781
+Exemple : 35 et 15 donnent 5, avec 1 et moins 2. En effet, 35 moins 30 font 5.
+
+12
+00:01:17,781 --> 00:01:22,581
+Si le PGCD vaut 1, on a a fois x, plus mod fois y, égal à 1.
+
+13
+00:01:22,581 --> 00:01:29,514
+Modulo mod, le second terme disparaît. Il reste a fois x égal à 1 : x est l'inverse cherché.
+
+14
+00:01:29,514 --> 00:01:37,514
+x peut être négatif. Le modulo final le ramène dans le bon intervalle : pour 17 modulo 5, moins 2 devient 3.
+
+15
+00:01:37,514 --> 00:01:44,514
+Trois sur quatre. La dernière vérification demande l'inverse de 6 modulo 9, qui n'existe pas.
+
+16
+00:01:44,514 --> 00:01:50,248
+Leur PGCD vaut 3. Les multiples de 6 modulo 9 donnent 0, 3 ou 6, jamais 1.
+
+17
+00:01:50,248 --> 00:01:59,581
+Notre code renvoie quand même un nombre, sans prévenir. C'est le pire type d'erreur : le calcul continue, avec un résultat faux.
+
+18
+00:01:59,581 --> 00:02:07,648
+Le PGCD est déjà calculé : s'il est différent de 1, on lève une ValueError, avec un message qui dit pourquoi.
+
+19
+00:02:07,648 --> 00:02:13,781
+Toutes les vérifications passent. Il reste à retirer la ligne « I AM NOT DONE ».
+
+20
+00:02:13,781 --> 00:02:18,381
+On supprime cette ligne pour déclarer l'exercice terminé.
+
+21
+00:02:18,381 --> 00:02:23,514
+L'exercice est résolu, et la solution de référence est débloquée.
+
+22
+00:02:23,795 --> 00:02:31,729
+La solution de référence est identique : la récursion d'Euclide, le contrôle du PGCD, puis le modulo final.
+
+23
+00:02:31,729 --> 00:02:38,129
+En résumé : Euclide étendu fournit l'inverse, à condition que le PGCD soit égal à 1.
+
+24
+00:02:38,129 --> 00:02:47,262
+Une remarque : aucune vérification n'exige que le résultat soit positif. C'est l'énoncé qui le demande, d'où le modulo final.
+
+25
+00:02:47,262 --> 00:02:54,795
+Avec la puissance modulaire et l'inverse modulaire, on a tout le nécessaire pour construire Paillier.
+
+26
+00:02:54,795 --> 00:02:59,529
+On commence dans l'exercice 6, avec la génération des clés.

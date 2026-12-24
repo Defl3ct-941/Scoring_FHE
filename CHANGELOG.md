@@ -4,6 +4,21 @@ Toutes les évolutions notables du projet sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 Chaque entrée est datée ; aucune section « Non publié » n'est laissée dans une version publiée.
 
+## 2026-12-24 — Vidéos de live coding des exercices 2 à 10
+
+### Ajouté
+
+- `06_video/live_coding/ex2_xor.py` à `ex10_ckks.py` : un scénario par exercice, sur un socle commun
+  (`commun.py`). Chaque vidéo passe par une erreur réaliste, dont la sortie vient du vrai `fhe-cli` 1.5.1
+  (gardée dans `sorties/`, pour refaire le montage sans l'installer).
+- `06_video/videos/live_coding_ex2_*` à `live_coding_ex10_*` : 9 vidéos d'environ 3 min, sans voix,
+  avec sous-titres `.srt` et texte de voix off minuté.
+- `06_video/live_coding/exN_textes_voix/` : textes à lire, une phrase par fichier.
+
+### Modifié
+
+- `moteur.py` : police du code légèrement réduite, pour afficher 80 colonnes dans l'éditeur.
+
 ## 2026-12-22 — Vidéo de live coding de l'exercice 1
 
 ### Ajouté

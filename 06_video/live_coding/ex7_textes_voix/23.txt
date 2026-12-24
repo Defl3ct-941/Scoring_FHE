@@ -1,0 +1,1 @@
+L'aléa est essentiel : sans lui, deux clients avec le même revenu auraient le même chiffré, et cela se verrait.

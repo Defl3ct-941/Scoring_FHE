@@ -1,0 +1,1 @@
+Le résultat part de 1, l'élément neutre de la multiplication. Un exposant nul donnera donc directement 1.

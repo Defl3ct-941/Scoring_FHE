@@ -1,0 +1,1 @@
+La solution de référence est identique : multiplier si le bit vaut 1, mettre au carré, passer au bit suivant.

@@ -1,0 +1,1 @@
+L'appel récursif donne les coefficients pour ce couple plus petit. Il faut les ramener à a et b.

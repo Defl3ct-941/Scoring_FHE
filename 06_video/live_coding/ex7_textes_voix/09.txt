@@ -1,0 +1,1 @@
+On utilise le paou de Python, qui fait le même calcul que notre fonction de l'exercice 4.

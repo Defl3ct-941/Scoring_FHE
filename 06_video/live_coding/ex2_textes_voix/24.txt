@@ -1,0 +1,1 @@
+La solution de référence est la même : le X or avec zip, la clé répétée puis coupée, et l'attaque en une ligne.

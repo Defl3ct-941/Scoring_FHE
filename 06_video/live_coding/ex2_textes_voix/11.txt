@@ -1,0 +1,1 @@
+Pour l'attaque, on fait le X or des deux chiffrés. La clé est présente dans les deux, donc elle s'annule.

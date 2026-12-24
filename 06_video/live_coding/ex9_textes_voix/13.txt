@@ -1,0 +1,1 @@
+Python ne signale rien, car un chiffré est aussi un simple entier. C'est à nous de ne jamais mélanger clair et chiffré.

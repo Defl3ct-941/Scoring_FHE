@@ -1,0 +1,1 @@
+C'est le cœur du sujet : faire des calculs sur des nombres chiffrés, sans jamais les déchiffrer.

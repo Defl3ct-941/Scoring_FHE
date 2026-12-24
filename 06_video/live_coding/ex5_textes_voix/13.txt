@@ -1,0 +1,1 @@
+Modulo mode, le second terme disparaît. Il reste a fois x égal à 1 : x est l'inverse cherché.

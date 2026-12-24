@@ -1,0 +1,1 @@
+Le X or combine deux octets bit à bit. Sa propriété clé : appliquer deux fois la même clé redonne le message.

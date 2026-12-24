@@ -1,0 +1,1 @@
+Les masques aléatoires se combinent en un nouveau masque. Le résultat est donc un vrai chiffré de a plus b.

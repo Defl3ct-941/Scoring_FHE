@@ -1,0 +1,1 @@
+Étape 2 : on multiplie chaque chiffré par son poids. Les poids du modèle sont connus en clair par le serveur.

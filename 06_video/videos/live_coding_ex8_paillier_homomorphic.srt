@@ -1,0 +1,99 @@
+1
+00:00:00,000 --> 00:00:08,333
+Dans cette vidéo, on résout pas à pas l'exercice 8 de fhe-cli : calculer sur des données chiffrées avec Paillier.
+
+2
+00:00:08,333 --> 00:00:15,533
+C'est le cœur du sujet : faire des calculs sur des nombres chiffrés, sans jamais les déchiffrer.
+
+3
+00:00:15,533 --> 00:00:22,533
+Deux opérations : additionner deux chiffrés, et multiplier un chiffré par un nombre en clair.
+
+4
+00:00:22,533 --> 00:00:28,467
+Avec elles, on peut déjà calculer une somme pondérée, donc un score linéaire.
+
+5
+00:00:28,467 --> 00:00:34,867
+L'énoncé donne les propriétés. On va surtout comprendre pourquoi elles fonctionnent.
+
+6
+00:00:34,867 --> 00:00:40,067
+On lance les vérifications : cinq, toutes en échec pour l'instant.
+
+7
+00:00:40,701 --> 00:00:48,168
+Pour additionner deux messages, le premier réflexe serait d'additionner les deux chiffrés. Essayons.
+
+8
+00:00:48,168 --> 00:00:55,634
+Ça ne marche pas : le chiffré de 3 plus le chiffré de 5 ne donne pas 8, mais un nombre sans rapport.
+
+9
+00:00:55,634 --> 00:01:07,834
+La vérification de commutativité passe quand même : l'ordre ne change rien, même quand le résultat est faux. Un seul test au vert ne prouve donc pas que le code est juste.
+
+10
+00:01:07,834 --> 00:01:12,101
+Il faut multiplier les chiffrés. Regardons pourquoi.
+
+11
+00:01:12,101 --> 00:01:21,368
+En développant, on obtient 1, plus a plus b fois n, plus un terme en n au carré. Modulo n au carré, ce dernier terme disparaît.
+
+12
+00:01:21,368 --> 00:01:29,301
+Les masques aléatoires se combinent en un nouveau masque. Le résultat est donc un vrai chiffré de a plus b.
+
+13
+00:01:29,301 --> 00:01:34,034
+Multiplier les chiffrés revient à additionner les messages.
+
+14
+00:01:34,034 --> 00:01:42,501
+Multiplier par k, c'est additionner k fois. On multiplie donc le chiffré par lui-même k fois : c'est une puissance.
+
+15
+00:01:42,501 --> 00:01:49,501
+Si k est négatif, on passe par l'inverse modulaire du chiffré, qui est un chiffré de moins a.
+
+16
+00:01:49,501 --> 00:01:57,768
+On l'élève ensuite à la puissance moins k, qui est positive. On retrouve ainsi les briques des exercices 4 et 5.
+
+17
+00:01:57,768 --> 00:02:04,634
+Les poids négatifs sont indispensables : dans un score, l'endettement fait baisser la note.
+
+18
+00:02:04,634 --> 00:02:10,768
+Toutes les vérifications passent. Il reste à retirer la ligne « I AM NOT DONE ».
+
+19
+00:02:10,768 --> 00:02:15,368
+On supprime cette ligne pour déclarer l'exercice terminé.
+
+20
+00:02:15,368 --> 00:02:20,501
+L'exercice est résolu, et la solution de référence est débloquée.
+
+21
+00:02:20,902 --> 00:02:31,435
+La solution de référence est identique : un produit pour l'addition, une puissance pour la multiplication, et l'inverse pour les nombres négatifs.
+
+22
+00:02:31,435 --> 00:02:39,635
+En résumé : le produit des chiffrés additionne les messages, et la puissance les multiplie par un nombre connu.
+
+23
+00:02:39,635 --> 00:02:48,902
+La dernière vérification combine les deux : une somme pondérée, avec des poids négatifs, calculée entièrement sur des chiffrés.
+
+24
+00:02:48,902 --> 00:02:58,102
+Paillier a une limite : il ne sait pas multiplier deux messages chiffrés entre eux. On dit qu'il est partiellement homomorphe.
+
+25
+00:02:58,102 --> 00:03:06,235
+Pour un score linéaire, où les poids sont connus du serveur, c'est suffisant. On le vérifie dans l'exercice 9.

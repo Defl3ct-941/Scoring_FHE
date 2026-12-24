@@ -1,0 +1,1 @@
+La solution de référence est identique : les quatre formules de l'énoncé, puis les deux dictionnaires.

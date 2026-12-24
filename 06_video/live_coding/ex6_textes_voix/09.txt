@@ -1,0 +1,1 @@
+g vaut n plus 1, le choix le plus simple. Et on garde n au carré, car les calculs sur les chiffrés se font modulo n au carré.

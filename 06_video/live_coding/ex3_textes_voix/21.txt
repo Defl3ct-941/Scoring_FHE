@@ -1,0 +1,1 @@
+Une précision : ici, l'octet inversé rend le token illisible, il est donc rejeté dès la lecture. Quand la modification garde un format valide, c'est le H Mac qui l'arrête.

@@ -1,0 +1,1 @@
+Il suffit donc d'élever la base au carré à chaque tour, et de ne garder que les puissances utiles.

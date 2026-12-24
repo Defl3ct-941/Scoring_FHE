@@ -1,0 +1,1 @@
+Notre code renvoie quand même un nombre, sans prévenir. C'est le pire type d'erreur : le calcul continue, avec un résultat faux.

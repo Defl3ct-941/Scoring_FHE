@@ -1,0 +1,1 @@
+Si k est négatif, on passe par l'inverse modulaire du chiffré, qui est un chiffré de moins a.

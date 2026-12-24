@@ -1,0 +1,1 @@
+On répète la clé. La division entière, plus un, garantit assez de répétitions, quelle que soit la longueur.

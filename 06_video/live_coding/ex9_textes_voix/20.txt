@@ -1,0 +1,1 @@
+En résumé : le score calculé sur les chiffrés est exactement égal au score calculé en clair, même s'il est négatif.

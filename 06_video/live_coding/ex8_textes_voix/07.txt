@@ -1,0 +1,1 @@
+Pour additionner deux messages, le premier réflexe serait d'additionner les deux chiffrés. Essayons.

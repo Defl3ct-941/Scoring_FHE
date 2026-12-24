@@ -1,0 +1,1 @@
+C'est la synthèse du module Paillier, et le scénario de notre projet : calculer un score de crédit sans voir les données du client.

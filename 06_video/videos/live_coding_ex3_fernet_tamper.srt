@@ -1,0 +1,91 @@
+1
+00:00:00,000 --> 00:00:07,667
+Dans cette vidéo, on résout pas à pas l'exercice 3 de fhe-cli : le chiffrement authentifié avec Fernet.
+
+2
+00:00:07,667 --> 00:00:16,867
+Dans l'exercice 2, on pouvait manipuler un chiffré sans la clé. Ici, c'est l'inverse : toute falsification doit être détectée.
+
+3
+00:00:16,867 --> 00:00:25,600
+Fernet combine deux outils : AES cache le contenu, et un code d'authentification, le HMAC, prouve qu'il n'a pas changé.
+
+4
+00:00:25,600 --> 00:00:33,267
+Trois fonctions à écrire : chiffrer, déchiffrer, puis falsifier un octet et vérifier que c'est détecté.
+
+5
+00:00:33,267 --> 00:00:38,533
+On lance les vérifications : trois, toutes en échec pour l'instant.
+
+6
+00:00:38,861 --> 00:00:45,328
+Fernet chiffre des octets. On convertit donc la chaîne avec encode avant de chiffrer.
+
+7
+00:00:45,328 --> 00:00:50,794
+Au retour, on déchiffre, puis decode redonne une chaîne de caractères.
+
+8
+00:00:50,794 --> 00:00:57,928
+Avec une mauvaise clé, la bibliothèque lève d'elle-même une exception. Il n'y a rien à ajouter.
+
+9
+00:00:57,928 --> 00:01:03,461
+Pour falsifier, on inverse tous les bits du premier octet, avec un XOR.
+
+10
+00:01:03,461 --> 00:01:10,928
+Puis on tente de déchiffrer. Si ça marche, la falsification est passée inaperçue : on renvoie False.
+
+11
+00:01:10,928 --> 00:01:16,728
+Si l'exception InvalidToken est levée, elle est détectée : on renvoie True.
+
+12
+00:01:16,728 --> 00:01:24,461
+Deux sur trois. L'erreur est une TypeError : en Python, un objet de type bytes ne peut pas être modifié.
+
+13
+00:01:24,461 --> 00:01:36,728
+Bon réflexe au passage : comme on n'attrape que InvalidToken, cette erreur de code reste visible. Un except trop large l'aurait fait passer pour une falsification détectée.
+
+14
+00:01:36,728 --> 00:01:45,394
+On copie donc le token dans un bytearray, qui est modifiable, on inverse le premier octet, et on reconvertit en bytes.
+
+15
+00:01:45,394 --> 00:01:52,061
+C'est cette copie falsifiée qu'on essaie de déchiffrer. Le token d'origine reste intact.
+
+16
+00:01:52,061 --> 00:01:58,194
+Toutes les vérifications passent. Il reste à retirer la ligne « I AM NOT DONE ».
+
+17
+00:01:58,194 --> 00:02:02,794
+On supprime cette ligne pour déclarer l'exercice terminé.
+
+18
+00:02:02,794 --> 00:02:07,928
+L'exercice est résolu, et la solution de référence est débloquée.
+
+19
+00:02:08,149 --> 00:02:17,015
+La solution de référence est la même : encode et decode autour de Fernet, puis la copie modifiable et le bloc try except.
+
+20
+00:02:17,015 --> 00:02:27,349
+En résumé : on convertit entre texte et octets, la bibliothèque refuse une mauvaise clé, et la falsification se teste sur une copie modifiable.
+
+21
+00:02:27,349 --> 00:02:39,482
+Une précision : ici, l'octet inversé rend le token illisible, il est donc rejeté dès la lecture. Quand la modification garde un format valide, c'est le HMAC qui l'arrête.
+
+22
+00:02:39,482 --> 00:02:49,749
+C'est une excellente propriété de sécurité. Mais elle interdit tout calcul sur le chiffré : le serveur devrait d'abord déchiffrer les données.
+
+23
+00:02:49,749 --> 00:02:58,349
+C'est ce verrou que lève le chiffrement homomorphe. À partir de l'exercice 4, on construit ses briques mathématiques.
