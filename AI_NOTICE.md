@@ -83,8 +83,8 @@ ouverte par l'auteur lui-même (aucun identifiant transmis à l'IA).
 | `CONDUCTEURS_CAPSULES.md` (trames des 8 capsules) | Généré | Plans des vidéos à enregistrer par les auteurs |
 | Corrections du script du cas pratique et des gabarits | Assisté | Chiffres v2, formulations |
 | Vidéos de live coding des exercices 1 à 10 de fhe-cli (`live_coding_exN_*.mp4`, sous-titres, textes de voix off) et leur générateur (`live_coding/`) | Généré | Animations expliquant chaque correction pas à pas ; les sorties de terminal viennent du vrai fhe-cli 1.5.1. Non publiées à la date de cette notice |
-| Versions avec voix off des exercices 1 à 10 (`live_coding_exN_*_voix.mp4`) | Généré | Texte écrit par l'IA, lu par un clone de la voix de Thomas GRUNDSZTEJN (VoxCPM2, en local, à partir de son propre enregistrement et à sa demande). |
-| Seconde version des exercices 2, 4, 6, 8 et 10 (`live_coding_exN_*_voix_ravin.mp4`) | Prévu | Même procédé, avec un clone de la voix de Ravin THILAGARASA, à partir de son enregistrement et avec son accord |
+| Versions avec voix off des exercices 1 à 10 (`live_coding_exN_*_voix.mp4`) | Généré | Texte écrit par l'IA, lu par un clone de la voix de Thomas GRUNDSZTEJN (VoxCPM2, en local, à partir de son propre enregistrement et à sa demande) |
+| Seconde version des exercices 2, 4, 6, 8 et 10 (`live_coding_exN_*_voix_ravin.mp4`) | Généré | Même procédé, avec un clone de la voix de Ravin THILAGARASA (VoxCPM2, en local, à partir de son enregistrement et avec son accord) |
 
 ### Dépôt et documents annexes
 
@@ -104,7 +104,9 @@ chaque auteur.
 
 - Les mesures de performance proviennent de l'exécution du code, pas de l'IA.
 - Les enregistrements de voix et de visage des auteurs ne sont pas générés,
-  sauf la voix off clonée des vidéos de live coding (voir « Vidéos »).
+  sauf les voix off clonées (Thomas GRUNDSZTEJN et Ravin THILAGARASA) des
+  vidéos de live coding (voir « Vidéos »). Aucune mention n'apparaît dans ces
+  vidéos : cette notice est le seul endroit où ces clonages sont déclarés.
 - Les choix pédagogiques finaux et la validation des contenus reviennent aux
   auteurs.
 
