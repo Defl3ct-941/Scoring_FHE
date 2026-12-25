@@ -4,6 +4,14 @@ Toutes les évolutions notables du projet sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 Chaque entrée est datée ; aucune section « Non publié » n'est laissée dans une version publiée.
 
+## 2026-12-22 — Notice d'utilisation de l'IA
+
+### Ajouté
+
+- `AI_NOTICE.md` : parties du projet (cours Moodle, examen, fhe-cli, démo, poster, vidéos,
+  dépôt) produites ou modifiées avec une IA générative, et dans quel but. Condition posée
+  par l'ESGI à l'usage de l'IA ; à joindre aux livrables.
+
 ## 2026-11-14 — fhe-cli 1.5.1, capsules vidéo et poster : formulations défendables
 
 ### Modifié

@@ -59,6 +59,10 @@ cd 03_cas_pratiques/atelier-web && docker compose up --build  # http://localhost
 
 Le détail est dans le README de chaque dossier.
 
+## Usage de l'IA
+
+Voir [AI_NOTICE.md](AI_NOTICE.md).
+
 ## Historique
 
 Voir [CHANGELOG.md](CHANGELOG.md).
