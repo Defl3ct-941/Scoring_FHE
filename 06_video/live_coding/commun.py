@@ -4,6 +4,7 @@ Chaque exN.py décrit son scénario, puis appelle Exo.principal() :
     python ex2_xor.py                    -> ../videos/live_coding_ex2_xor_malleability.mp4 (+ .srt, + voix off .md)
     python ex2_xor.py --textes DOSSIER   -> 01.txt, 02.txt... à faire lire
     python ex2_xor.py --voix DOSSIER     -> version _voix.mp4, montée sur 01.wav, 02.wav...
+    python ex2_xor.py --voix DOSSIER voix_ravin   -> même montage, version _voix_ravin.mp4
 
 Les sorties de terminal viennent du vrai fhe-cli. Elles sont gardées dans sorties/exN.json, indexées par
 l'état exact du fichier : un état modifié relance fhe-cli, un état connu se rejoue sans l'avoir installé.
@@ -145,7 +146,7 @@ class Exo:
 
     # ------------------------------------------------------------- sortie
     def principal(self):
-        option, dossier = (sys.argv[1:] + [None, None])[:2]
+        option, dossier, suffixe = (sys.argv[1:] + [None, None, "voix"][len(sys.argv) - 1:])[:3]
         bruts = [c for sc in self.scenes for c in sc["captions"]]
         if option == "--textes":
             Path(dossier).mkdir(parents=True, exist_ok=True)
@@ -159,8 +160,7 @@ class Exo:
                 sc["step"] = f"Étape {sc['step'][0]}/{total_etapes} · {sc['step'][1]}"
         sortie = ICI.parent / "videos" / f"live_coding_{self.nom}.mp4"
         if option == "--voix":
-            sortie = sortie.with_name(sortie.stem + "_voix.mp4")
-            self.scenes[-1]["slide"]["subtitle"] += "\nVoix de synthèse, clonée avec l'accord du locuteur."
+            sortie = sortie.with_name(f"{sortie.stem}_{suffixe}.mp4")
         total, subs = build(self.scenes, f"Exercice {self.n} · {self.titre}", sortie, voix=dossier)
         if option != "--voix":
             lignes = [f"# Voix off : Exercice {self.n} · {self.titre}\n",

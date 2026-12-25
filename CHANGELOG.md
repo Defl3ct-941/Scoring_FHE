@@ -4,6 +4,13 @@ Toutes les évolutions notables du projet sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 Chaque entrée est datée ; aucune section « Non publié » n'est laissée dans une version publiée.
 
+## 2026-12-25 — Vidéos de live coding : versions avec voix
+
+### Modifié
+
+- `06_video/live_coding/` : la dernière image des versions avec voix ne porte plus de mention sur la voix
+  de synthèse. `--voix DOSSIER SUFFIXE` permet de monter une deuxième version sans écraser la première.
+
 ## 2026-12-24 — Vidéos de live coding des exercices 2 à 10
 
 ### Ajouté

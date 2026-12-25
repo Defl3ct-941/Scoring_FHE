@@ -316,7 +316,6 @@ if __name__ == "__main__":
         sys.exit()
     if option == "--voix":
         SORTIE = SORTIE.with_name(SORTIE.stem + "_voix.mp4")
-        scenes[-1]["slide"]["subtitle"] += "\nVoix de synthèse, clonée avec l'accord du locuteur."
     total, subs = build(scenes, TITRE, SORTIE, voix=dossier)
     script = SORTIE.with_name(SORTIE.stem + "_voix_off.md")
     lignes = [f"# Voix off : {TITRE}\n", f"Durée : {int(total) // 60} min {int(total) % 60:02d} s. "
