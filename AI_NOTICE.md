@@ -15,7 +15,8 @@ jointe aux livrables.
 - Assistant de programmation et de rédaction : Claude (Anthropic), via
   Claude Code, de novembre à décembre 2026.
 - Synthèse vocale : VoxCPM2, exécuté en local, à partir d'un échantillon de la
-  voix de Thomas GRUNDSZTEJN, avec son accord (voir « Vidéos »).
+  voix de Thomas GRUNDSZTEJN et, pour une partie des vidéos, de Ravin
+  THILAGARASA, avec leur accord (voir « Vidéos »).
 
 ## Rôle des auteurs
 
@@ -83,6 +84,7 @@ ouverte par l'auteur lui-même (aucun identifiant transmis à l'IA).
 | Corrections du script du cas pratique et des gabarits | Assisté | Chiffres v2, formulations |
 | Vidéos de live coding des exercices 1 à 10 de fhe-cli (`live_coding_exN_*.mp4`, sous-titres, textes de voix off) et leur générateur (`live_coding/`) | Généré | Animations expliquant chaque correction pas à pas ; les sorties de terminal viennent du vrai fhe-cli 1.5.1. Non publiées à la date de cette notice |
 | Versions avec voix off des exercices 1 à 10 (`live_coding_exN_*_voix.mp4`) | Généré | Texte écrit par l'IA, lu par un clone de la voix de Thomas GRUNDSZTEJN (VoxCPM2, en local, à partir de son propre enregistrement et à sa demande). |
+| Seconde version des exercices 2, 4, 6, 8 et 10 (`live_coding_exN_*_voix_ravin.mp4`) | Prévu | Même procédé, avec un clone de la voix de Ravin THILAGARASA, à partir de son enregistrement et avec son accord |
 
 ### Dépôt et documents annexes
 
