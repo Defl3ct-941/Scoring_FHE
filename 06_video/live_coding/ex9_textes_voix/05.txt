@@ -1,0 +1,1 @@
+On lance les vérifications : trois, toutes en échec. Chacune compare notre résultat au même score calculé en clair.

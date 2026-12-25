@@ -1,0 +1,1 @@
+Paillier ne traite que des entiers. Dans l'exercice 10, on passe aux nombres réels, avec C K K S.

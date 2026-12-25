@@ -1,0 +1,1 @@
+La dernière vérification combine les deux : une somme pondérée, avec des poids négatifs, calculée entièrement sur des chiffrés.

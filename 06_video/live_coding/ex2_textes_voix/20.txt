@@ -1,0 +1,1 @@
+Aucune vérification ne teste ce cas, mais c'est une bonne habitude, et la solution de référence le fait aussi.

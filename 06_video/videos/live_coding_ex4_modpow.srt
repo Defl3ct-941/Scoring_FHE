@@ -1,0 +1,107 @@
+1
+00:00:00,000 --> 00:00:07,333
+Dans cette vidéo, on résout pas à pas l'exercice 4 de fhe-cli : l'exponentiation modulaire rapide.
+
+2
+00:00:07,333 --> 00:00:14,267
+On quitte le chiffrement classique pour les briques mathématiques du chiffrement homomorphe.
+
+3
+00:00:14,267 --> 00:00:24,533
+La première : calculer une puissance modulo un nombre. Paillier et RSA reposent dessus, avec des exposants de plusieurs centaines de chiffres.
+
+4
+00:00:24,533 --> 00:00:32,667
+Calculer d'abord la puissance entière est impossible en pratique : le nombre intermédiaire serait gigantesque.
+
+5
+00:00:32,667 --> 00:00:40,133
+L'énoncé donne l'algorithme : on lit l'exposant bit par bit, et on réduit modulo mod à chaque étape.
+
+6
+00:00:40,133 --> 00:00:45,467
+On lance les vérifications : quatre, toutes en échec pour l'instant.
+
+7
+00:00:45,788 --> 00:00:53,588
+Le résultat part de 1, l'élément neutre de la multiplication. Un exposant nul donnera donc directement 1.
+
+8
+00:00:53,588 --> 00:00:59,521
+On réduit aussi la base modulo mod, pour ne manipuler que des nombres petits.
+
+9
+00:00:59,521 --> 00:01:05,854
+L'idée : tout exposant est une somme de puissances de 2. 13, c'est 8 plus 4 plus 1.
+
+10
+00:01:05,854 --> 00:01:13,188
+Il suffit donc d'élever la base au carré à chaque tour, et de ne garder que les puissances utiles.
+
+11
+00:01:13,188 --> 00:01:20,121
+exp & 1 lit le dernier bit de l'exposant. S'il vaut 1, on multiplie le résultat par la base.
+
+12
+00:01:20,121 --> 00:01:24,588
+La division entière par 2 passe ensuite au bit suivant.
+
+13
+00:01:24,588 --> 00:01:31,188
+Une seule vérification sur quatre, celle de l'exposant nul, où la boucle ne tourne pas.
+
+14
+00:01:31,188 --> 00:01:41,388
+Notre erreur est dans l'ordre : on met la base au carré avant de l'utiliser. Au premier tour, on multiplie donc déjà par le carré de la base.
+
+15
+00:01:41,388 --> 00:01:48,588
+Toutes les puissances sont décalées d'un cran : on calcule la puissance avec un exposant doublé.
+
+16
+00:01:48,588 --> 00:01:54,254
+On déplace la mise au carré après la multiplication, comme dans l'énoncé.
+
+17
+00:01:54,254 --> 00:02:01,654
+Vérifions avec 4 puissance 13 modulo 497. Les bits de 13, en partant de la droite, sont 1, 0, 1, 1.
+
+18
+00:02:01,654 --> 00:02:09,121
+On multiplie au premier, au troisième et au quatrième tour. Le résultat passe de 4 à 30, puis à 445.
+
+19
+00:02:09,121 --> 00:02:16,788
+Quatre tours pour un exposant de 13. Pour un exposant d'un milliard, il n'en faudrait qu'une trentaine.
+
+20
+00:02:16,788 --> 00:02:22,921
+Toutes les vérifications passent. Il reste à retirer la ligne « I AM NOT DONE ».
+
+21
+00:02:22,921 --> 00:02:27,521
+On supprime cette ligne pour déclarer l'exercice terminé.
+
+22
+00:02:27,521 --> 00:02:32,654
+L'exercice est résolu, et la solution de référence est débloquée.
+
+23
+00:02:32,935 --> 00:02:41,002
+La solution de référence est identique : multiplier si le bit vaut 1, mettre au carré, passer au bit suivant.
+
+24
+00:02:41,002 --> 00:02:51,002
+En résumé : le résultat part de 1, on multiplie quand le bit vaut 1, puis on met la base au carré, en réduisant modulo mod à chaque étape.
+
+25
+00:02:51,002 --> 00:02:57,602
+Cette fonction est au cœur du chiffrement de Paillier, où l'exposant dépasse 2000 bits.
+
+26
+00:02:57,602 --> 00:03:06,069
+Le nombre de tours dépend du nombre de bits de l'exposant, pas de sa valeur : c'est ce qui rend le calcul faisable.
+
+27
+00:03:06,069 --> 00:03:11,535
+Dans l'exercice 5, on ajoute la deuxième brique : l'inverse modulaire.

@@ -1,0 +1,1 @@
+La solution de référence est identique : un produit pour l'addition, une puissance pour la multiplication, et l'inverse pour les nombres négatifs.

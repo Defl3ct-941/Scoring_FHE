@@ -1,0 +1,1 @@
+En résumé : le X or est son propre inverse, la clé doit couvrir tout le message, et une clé réutilisée s'annule quand on combine deux chiffrés.

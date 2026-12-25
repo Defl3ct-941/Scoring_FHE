@@ -1,0 +1,1 @@
+Étape 2 : dote multiplie chaque case par son poids, puis additionne le tout, sans rien déchiffrer.

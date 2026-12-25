@@ -1,0 +1,111 @@
+1
+00:00:00,000 --> 00:00:08,000
+Dans cette vidéo, on résout pas à pas l'exercice 2 de fhe-cli : le XOR, et ce qu'on appelle la malléabilité.
+
+2
+00:00:08,000 --> 00:00:16,000
+Le XOR combine deux octets bit à bit. Sa propriété clé : appliquer deux fois la même clé redonne le message.
+
+3
+00:00:16,000 --> 00:00:20,200
+Chiffrer et déchiffrer sont donc la même opération.
+
+4
+00:00:20,200 --> 00:00:27,867
+C'est aussi ce qui le rend dangereux quand on réutilise une clé. L'exercice va nous le faire démontrer.
+
+5
+00:00:27,867 --> 00:00:36,133
+Trois fonctions à écrire : xor_bytes, xor_encrypt, et reveal_xor_of_plaintexts, qui joue le rôle de l'attaquant.
+
+6
+00:00:36,133 --> 00:00:43,200
+On lance d'abord les vérifications : quatre, toutes en échec, puisque rien n'est encore écrit.
+
+7
+00:00:43,200 --> 00:00:50,267
+On commence par la brique de base. zip parcourt les deux suites en parallèle, octet par octet.
+
+8
+00:00:50,267 --> 00:00:58,533
+Le chapeau de Python fait le XOR de deux octets : un bit du résultat vaut 1 quand les deux bits sont différents.
+
+9
+00:00:58,533 --> 00:01:05,667
+Deux octets identiques donnent donc zéro. Retenez ce point : c'est lui qui permettra l'attaque.
+
+10
+00:01:05,667 --> 00:01:11,667
+Pour chiffrer, première idée : le XOR du message avec la clé, tout simplement.
+
+11
+00:01:11,667 --> 00:01:19,400
+Pour l'attaque, on fait le XOR des deux chiffrés. La clé est présente dans les deux, donc elle s'annule.
+
+12
+00:01:19,400 --> 00:01:27,133
+Il reste le XOR des deux messages en clair, obtenu sans jamais connaître la clé. Une seule ligne suffit.
+
+13
+00:01:27,133 --> 00:01:35,200
+Deux vérifications sur quatre. L'attaque fonctionne, mais l'aller-retour et la répétition de la clé échouent.
+
+14
+00:01:35,200 --> 00:01:44,067
+La cause : zip s'arrête à la fin de la suite la plus courte. Avec une clé de 6 octets, un message de 11 octets est coupé.
+
+15
+00:01:44,067 --> 00:01:49,600
+L'énoncé demandait bien de répéter la clé pour couvrir tout le message.
+
+16
+00:01:49,600 --> 00:01:57,533
+On répète la clé. La division entière, plus un, garantit assez de répétitions, quelle que soit la longueur.
+
+17
+00:01:57,533 --> 00:02:01,667
+Puis on coupe exactement à la longueur du message.
+
+18
+00:02:01,667 --> 00:02:08,667
+Exemple avec la clé « ab » et un message de 4 octets : trois répétitions, coupées à 4 octets.
+
+19
+00:02:08,667 --> 00:02:15,800
+Dernier détail : avec une clé vide, on diviserait par zéro. On préfère lever une erreur claire.
+
+20
+00:02:15,800 --> 00:02:23,933
+Aucune vérification ne teste ce cas, mais c'est une bonne habitude, et la solution de référence le fait aussi.
+
+21
+00:02:23,933 --> 00:02:30,067
+Toutes les vérifications passent. Il reste à retirer la ligne « I AM NOT DONE ».
+
+22
+00:02:30,067 --> 00:02:34,667
+On supprime cette ligne pour déclarer l'exercice terminé.
+
+23
+00:02:34,667 --> 00:02:39,800
+L'exercice est résolu, et la solution de référence est débloquée.
+
+24
+00:02:40,081 --> 00:02:48,214
+La solution de référence est la même : le XOR avec zip, la clé répétée puis coupée, et l'attaque en une ligne.
+
+25
+00:02:48,214 --> 00:02:58,481
+En résumé : le XOR est son propre inverse, la clé doit couvrir tout le message, et une clé réutilisée s'annule quand on combine deux chiffrés.
+
+26
+00:02:58,481 --> 00:03:05,881
+Un chiffré qu'on peut manipuler sans la clé est dit malléable. Ici, cette propriété est une faille.
+
+27
+00:03:05,881 --> 00:03:18,214
+Le chiffrement homomorphe la rend volontaire : on choisit les opérations permises sur les chiffrés, et la sécurité repose sur des problèmes mathématiques réputés difficiles.
+
+28
+00:03:18,214 --> 00:03:25,281
+Dans l'exercice 3, on verra l'approche inverse : un chiffrement qui refuse toute modification.

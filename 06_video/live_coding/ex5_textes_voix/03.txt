@@ -1,0 +1,1 @@
+L'inverse de a est le nombre x tel que a fois x donne 1 modulo mode.

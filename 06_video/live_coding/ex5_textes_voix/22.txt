@@ -1,0 +1,1 @@
+La solution de référence est identique : la récursion d'Euclide, le contrôle du PGCD, puis le modulo final.

@@ -1,0 +1,1 @@
+Fernette combine deux outils : AES cache le contenu, et un code d'authentification, le H Mac, prouve qu'il n'a pas changé.

@@ -1,0 +1,1 @@
+Le nombre de tours dépend du nombre de bits de l'exposant, pas de sa valeur : c'est ce qui rend le calcul faisable.

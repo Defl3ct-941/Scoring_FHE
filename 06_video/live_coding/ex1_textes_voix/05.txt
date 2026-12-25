@@ -1,0 +1,1 @@
+Trois règles s'ajoutent : chaque lettre garde sa casse, tout ce qui n'est pas une lettre de A à Z est recopié sans modification, et chifte peut être négatif ou dépasser 26.

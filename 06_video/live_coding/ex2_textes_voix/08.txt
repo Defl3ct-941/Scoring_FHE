@@ -1,0 +1,1 @@
+Le chapeau de Python fait le X or de deux octets : un bit du résultat vaut 1 quand les deux bits sont différents.

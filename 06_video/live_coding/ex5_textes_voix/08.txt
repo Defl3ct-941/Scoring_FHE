@@ -1,0 +1,1 @@
+Sinon, on applique Euclide : le PGCD de a et b est celui de b et du reste de a par b.

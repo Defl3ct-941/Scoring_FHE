@@ -1,0 +1,1 @@
+Cas d'arrêt : si b vaut zéro, le PGCD est a, avec les coefficients 1 et 0.

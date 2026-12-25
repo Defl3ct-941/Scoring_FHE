@@ -1,0 +1,1 @@
+Garder une base par casse, c'est ce qui permet à une minuscule de rester minuscule, et à une majuscule de rester majuscule.

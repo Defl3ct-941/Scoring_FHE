@@ -1,0 +1,1 @@
+Exemple : x est en position 23. 23 plus 3 font 26, et 26 modulo 26 donne 0 : la lettre a.

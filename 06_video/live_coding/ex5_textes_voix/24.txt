@@ -1,0 +1,1 @@
+Une remarque : aucune vérification n'exige que le résultat soit positif. C'est l'énoncé qui le demande, d'où le modulo final.

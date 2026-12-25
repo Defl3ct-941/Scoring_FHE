@@ -1,0 +1,1 @@
+Bon réflexe au passage : comme on n'attrape que Invalide Tokène, cette erreur de code reste visible. Un except trop large l'aurait fait passer pour une falsification détectée.

@@ -1,0 +1,1 @@
+Le chiffrement utilise un nombre aléatoire, r. Grâce à lui, le même message donne un chiffré différent à chaque fois.

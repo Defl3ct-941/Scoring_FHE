@@ -1,0 +1,1 @@
+Dans cette vidéo, on résout pas à pas l'exercice 4 de F H E C L I : l'exponentiation modulaire rapide.

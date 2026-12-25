@@ -1,0 +1,1 @@
+La vérification de commutativité passe quand même : l'ordre ne change rien, même quand le résultat est faux. Un seul test au vert ne prouve donc pas que le code est juste.

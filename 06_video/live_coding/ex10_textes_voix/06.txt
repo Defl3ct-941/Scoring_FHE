@@ -1,0 +1,1 @@
+Les clés de Galoua permettent de décaler les cases d'un vecteur chiffré. Le produit scalaire en a besoin pour additionner les cases entre elles.

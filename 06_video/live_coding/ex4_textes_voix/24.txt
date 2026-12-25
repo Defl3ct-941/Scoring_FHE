@@ -1,0 +1,1 @@
+En résumé : le résultat part de 1, on multiplie quand le bit vaut 1, puis on met la base au carré, en réduisant modulo mode à chaque étape.

@@ -1,0 +1,1 @@
+On lance les vérifications : deux, en échec pour l'instant. Elles tolèrent un écart d'un millième, car C K K S est approximatif.

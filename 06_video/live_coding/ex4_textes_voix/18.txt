@@ -1,0 +1,1 @@
+On multiplie au premier, au troisième et au quatrième tour. Le résultat passe de 4 à 30, puis à 445.

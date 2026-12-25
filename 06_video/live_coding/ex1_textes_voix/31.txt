@@ -1,0 +1,1 @@
+é, à ou ç ont un code plus grand : ils tombent dans le elsse et sont recopiés tels quels. Même correction pour les majuscules.

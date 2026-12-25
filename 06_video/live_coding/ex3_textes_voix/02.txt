@@ -1,0 +1,1 @@
+Dans l'exercice 2, on pouvait manipuler un chiffré sans la clé. Ici, c'est l'inverse : toute falsification doit être détectée.

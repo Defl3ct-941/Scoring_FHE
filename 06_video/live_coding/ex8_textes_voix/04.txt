@@ -1,0 +1,1 @@
+Avec elles, on peut déjà calculer une somme pondérée, donc un score linéaire.

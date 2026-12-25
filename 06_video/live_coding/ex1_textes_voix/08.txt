@@ -1,0 +1,1 @@
+Sept vérifications, toutes en échec : les deux fonctions lèvent encore Note Implémentède Error.

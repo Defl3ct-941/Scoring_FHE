@@ -1,0 +1,1 @@
+Le chiffrement homomorphe la rend volontaire : on choisit les opérations permises sur les chiffrés, et la sécurité repose sur des problèmes mathématiques réputés difficiles.

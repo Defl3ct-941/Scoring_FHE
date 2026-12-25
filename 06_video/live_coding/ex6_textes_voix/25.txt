@@ -1,0 +1,1 @@
+Attention, les nombres premiers de l'exercice sont minuscules. En pratique, n fait au moins 2048 bits.

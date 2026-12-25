@@ -1,0 +1,1 @@
+Python compare les caractères par leur code : seules les 26 lettres de a à z passent ce test.

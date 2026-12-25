@@ -1,0 +1,1 @@
+Toutes les vérifications passent. Il reste à retirer la ligne aïe ame note donne.

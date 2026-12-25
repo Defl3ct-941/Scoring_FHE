@@ -1,0 +1,1 @@
+Pour un score linéaire, où les poids sont connus du serveur, c'est suffisant. On le vérifie dans l'exercice 9.

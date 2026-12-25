@@ -1,0 +1,1 @@
+On part du biais, puis on ajoute chaque terme avec notre addition sur les chiffrés.

@@ -1,0 +1,1 @@
+Dans notre scénario de scoring, le client garde la clé privée. Le serveur ne reçoit que la clé publique et des données chiffrées.

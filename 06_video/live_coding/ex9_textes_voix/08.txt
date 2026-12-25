@@ -1,0 +1,1 @@
+À partir d'ici, le calcul ne manipule plus que des chiffrés.

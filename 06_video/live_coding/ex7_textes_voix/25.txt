@@ -1,0 +1,1 @@
+C'est toute l'idée du chiffrement homomorphe de Paillier, et le sujet de l'exercice 8.

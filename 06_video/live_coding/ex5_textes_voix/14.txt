@@ -1,0 +1,1 @@
+x peut être négatif. Le modulo final le ramène dans le bon intervalle : pour 17 modulo 5, moins 2 devient 3.

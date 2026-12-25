@@ -1,0 +1,1 @@
+exposant ette 1 lit le dernier bit de l'exposant. S'il vaut 1, on multiplie le résultat par la base.

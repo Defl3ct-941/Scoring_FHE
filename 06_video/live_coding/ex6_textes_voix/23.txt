@@ -1,0 +1,1 @@
+L'article d'origine utilise le plus petit commun multiple à la place de ce produit. Avec g égal à n plus 1, le déchiffrement donne le même résultat.

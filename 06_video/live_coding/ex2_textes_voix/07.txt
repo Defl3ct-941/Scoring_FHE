@@ -1,0 +1,1 @@
+On commence par la brique de base. zip parcourt les deux suites en parallèle, octet par octet.

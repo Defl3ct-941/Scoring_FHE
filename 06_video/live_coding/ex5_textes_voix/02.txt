@@ -1,0 +1,1 @@
+Pour déchiffrer, Paillier a besoin de diviser modulo n. Or, modulo un nombre, on ne divise pas : on multiplie par un inverse.

@@ -1,0 +1,1 @@
+On commence par la clé publique. n est le produit des deux nombres premiers.

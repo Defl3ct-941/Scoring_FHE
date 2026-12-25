@@ -1,0 +1,1 @@
+En développant, on obtient 1, plus a plus b fois n, plus un terme en n au carré. Modulo n au carré, ce dernier terme disparaît.

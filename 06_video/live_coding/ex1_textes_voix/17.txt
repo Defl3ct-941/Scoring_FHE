@@ -1,0 +1,1 @@
+On ajoute le décalage, puis on garde le reste de la division par 26 : après z, on revient à a.

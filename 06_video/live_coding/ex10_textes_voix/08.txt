@@ -1,0 +1,1 @@
+Étape 1 : toutes les valeurs du client tiennent dans un seul vecteur chiffré. Avec Paillier, il fallait un chiffré par valeur.

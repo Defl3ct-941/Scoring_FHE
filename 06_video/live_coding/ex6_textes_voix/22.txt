@@ -1,0 +1,1 @@
+En résumé : n, g et n au carré sont publics. Lamme et mu, qui dépendent de p et q, restent secrets.

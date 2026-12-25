@@ -1,0 +1,1 @@
+Exemple avec 61 et 53 : n vaut 3233, lamme vaut 3120, et mu vaut 2718.

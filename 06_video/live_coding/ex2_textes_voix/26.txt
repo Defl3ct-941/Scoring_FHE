@@ -1,0 +1,1 @@
+Un chiffré qu'on peut manipuler sans la clé est dit malléable. Ici, cette propriété est une faille.

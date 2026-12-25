@@ -1,0 +1,1 @@
+mu est l'inverse de lamme modulo n. On réutilise directement la fonction de l'exercice 5.

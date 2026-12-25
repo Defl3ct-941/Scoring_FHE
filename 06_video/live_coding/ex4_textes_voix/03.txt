@@ -1,0 +1,1 @@
+La première : calculer une puissance modulo un nombre. Paillier et RSA reposent dessus, avec des exposants de plusieurs centaines de chiffres.

@@ -1,0 +1,1 @@
+On crée donc une petite fonction auxiliaire, chifte car, qui décale un seul caractère. Le tiret bas indique qu'elle est interne au module.

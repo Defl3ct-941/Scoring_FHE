@@ -1,0 +1,1 @@
+L'aléa vaut 1, donc rien n'est vraiment caché. C'est acceptable ici, car le biais est public, mais il ne faudrait jamais le faire avec une donnée du client.

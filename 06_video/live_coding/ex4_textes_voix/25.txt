@@ -1,0 +1,1 @@
+Cette fonction est au cœur du chiffrement de Paillier, où l'exposant dépasse 2000 bits.

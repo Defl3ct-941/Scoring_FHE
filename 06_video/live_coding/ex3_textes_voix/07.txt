@@ -1,0 +1,1 @@
+Au retour, on déchiffre, puis dicode redonne une chaîne de caractères.

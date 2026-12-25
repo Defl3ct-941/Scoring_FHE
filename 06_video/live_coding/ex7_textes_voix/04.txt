@@ -1,0 +1,1 @@
+Autre point important : un score peut être négatif. Par convention, les valeurs au-dessus de n sur 2 représentent des nombres négatifs.

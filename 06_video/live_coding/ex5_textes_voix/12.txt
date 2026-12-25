@@ -1,0 +1,1 @@
+Si le PGCD vaut 1, on a a fois x, plus mode fois y, égal à 1.

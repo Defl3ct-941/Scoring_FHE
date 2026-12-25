@@ -1,0 +1,1 @@
+C K K S chiffre des vecteurs de nombres réels, et sait les additionner et les multiplier sans les déchiffrer.

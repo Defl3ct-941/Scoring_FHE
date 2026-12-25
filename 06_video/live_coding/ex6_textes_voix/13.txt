@@ -1,0 +1,1 @@
+Côté privé, lamme est le produit de p moins 1 par q moins 1 : c'est l'indicatrice d'Euler de n.

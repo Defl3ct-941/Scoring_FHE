@@ -1,0 +1,1 @@
+On obtient m fois lamme. On multiplie par mu, son inverse, et on retrouve m.

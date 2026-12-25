@@ -1,0 +1,1 @@
+Le chiffrement de César agit lettre par lettre : le résultat pour une lettre ne dépend pas des autres.

@@ -1,0 +1,1 @@
+On ramène d'abord le message entre zéro et n moins 1.

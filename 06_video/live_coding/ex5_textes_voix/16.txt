@@ -1,0 +1,1 @@
+Leur PGCD vaut 3. Les multiples de 6 modulo 9 donnent 0, 3 ou 6, jamais 1.

@@ -1,0 +1,1 @@
+Exemple : 35 et 15 donnent 5, avec 1 et moins 2. En effet, 35 moins 30 font 5.

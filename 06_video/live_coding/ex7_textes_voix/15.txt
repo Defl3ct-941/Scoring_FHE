@@ -1,0 +1,1 @@
+Il manque la convention de l'énoncé pour lire les nombres négatifs.

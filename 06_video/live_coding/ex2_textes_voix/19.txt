@@ -1,0 +1,1 @@
+Dernier détail : avec une clé vide, on diviserait par zéro. On préfère lever une erreur claire.

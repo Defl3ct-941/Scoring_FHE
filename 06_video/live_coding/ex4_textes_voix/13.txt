@@ -1,0 +1,1 @@
+Une seule vérification sur quatre, celle de l'exposant nul, où la boucle ne tourne pas.

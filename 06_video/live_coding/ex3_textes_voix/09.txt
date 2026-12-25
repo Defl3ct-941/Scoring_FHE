@@ -1,0 +1,1 @@
+Pour falsifier, on inverse tous les bits du premier octet, avec un X or.

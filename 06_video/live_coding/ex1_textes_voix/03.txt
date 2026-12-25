@@ -1,0 +1,1 @@
+César décale chaque lettre de chifte positions dans l'alphabet, en revenant à A après Z : c'est une addition modulo 26.

@@ -1,0 +1,1 @@
+Paillier a une limite : il ne sait pas multiplier deux messages chiffrés entre eux. On dit qu'il est partiellement homomorphe.

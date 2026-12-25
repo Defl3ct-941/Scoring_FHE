@@ -1,0 +1,1 @@
+L'idée : tout exposant est une somme de puissances de 2. 13, c'est 8 plus 4 plus 1.

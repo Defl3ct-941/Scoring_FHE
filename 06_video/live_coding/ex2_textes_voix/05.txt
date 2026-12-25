@@ -1,0 +1,1 @@
+Trois fonctions à écrire : X or baïtse, X or encrypte, et rivil X or, qui joue le rôle de l'attaquant.

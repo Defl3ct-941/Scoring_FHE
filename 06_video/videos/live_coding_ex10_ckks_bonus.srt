@@ -1,0 +1,91 @@
+1
+00:00:00,000 --> 00:00:08,400
+Dans cette vidéo, on résout pas à pas l'exercice 10 de fhe-cli, le bonus : un premier calcul avec CKKS et TenSEAL.
+
+2
+00:00:08,400 --> 00:00:16,800
+Paillier ne traite que des entiers. Un vrai score utilise des nombres à virgule : revenus, ratios, poids décimaux.
+
+3
+00:00:16,800 --> 00:00:24,667
+CKKS chiffre des vecteurs de nombres réels, et sait les additionner et les multiplier sans les déchiffrer.
+
+4
+00:00:24,667 --> 00:00:30,667
+Une seule fonction à écrire, en trois étapes : chiffrer, calculer, déchiffrer.
+
+5
+00:00:30,667 --> 00:00:38,933
+Le contexte est fourni. Il fixe la taille des polynômes, le budget de calcul, et la précision des nombres réels.
+
+6
+00:00:38,933 --> 00:00:49,333
+Les clés de Galois permettent de décaler les cases d'un vecteur chiffré. Le produit scalaire en a besoin pour additionner les cases entre elles.
+
+7
+00:00:49,333 --> 00:00:58,467
+On lance les vérifications : deux, en échec pour l'instant. Elles tolèrent un écart d'un millième, car CKKS est approximatif.
+
+8
+00:00:58,467 --> 00:01:07,667
+Étape 1 : toutes les valeurs du client tiennent dans un seul vecteur chiffré. Avec Paillier, il fallait un chiffré par valeur.
+
+9
+00:01:07,667 --> 00:01:14,933
+Étape 2 : dot multiplie chaque case par son poids, puis additionne le tout, sans rien déchiffrer.
+
+10
+00:01:14,933 --> 00:01:19,200
+Sur le premier profil, on attend moins 29 virgule 5.
+
+11
+00:01:19,200 --> 00:01:23,467
+Étape 3 : on déchiffre le résultat et on le renvoie.
+
+12
+00:01:23,667 --> 00:01:29,933
+Zéro sur deux, avec une TypeError : on essaie de soustraire un nombre à une liste.
+
+13
+00:01:29,933 --> 00:01:37,400
+CKKS travaille sur des vecteurs. Même quand il n'y a qu'un seul résultat, decrypt renvoie une liste.
+
+14
+00:01:37,400 --> 00:01:42,333
+On prend donc le premier élément, comme le précisait l'énoncé.
+
+15
+00:01:42,333 --> 00:01:52,067
+Le résultat n'est pas exactement moins 29 virgule 5, mais il en est très proche. CKKS ajoute un petit bruit, nécessaire à la sécurité.
+
+16
+00:01:52,067 --> 00:01:58,200
+Toutes les vérifications passent. Il reste à retirer la ligne « I AM NOT DONE ».
+
+17
+00:01:58,200 --> 00:02:02,800
+On supprime cette ligne pour déclarer l'exercice terminé.
+
+18
+00:02:02,800 --> 00:02:07,933
+L'exercice est résolu, et la solution de référence est débloquée.
+
+19
+00:02:08,226 --> 00:02:16,359
+La solution de référence est identique : chiffrer le vecteur, produit scalaire, déchiffrer le premier élément.
+
+20
+00:02:16,359 --> 00:02:25,226
+En résumé, trois lignes suffisent : la bibliothèque fait le travail, mais c'est bien un calcul sur des données chiffrées.
+
+21
+00:02:25,226 --> 00:02:36,892
+Comme dans l'exercice 9, une seule fonction joue le client et le serveur. Dans la démo du projet, le client garde la clé secrète et n'envoie qu'un contexte public.
+
+22
+00:02:36,892 --> 00:02:47,292
+De César à CKKS, chaque exercice a apporté une brique : l'arithmétique modulaire, les puissances, les inverses, puis le calcul sur des chiffrés.
+
+23
+00:02:47,292 --> 00:02:56,626
+Vous avez maintenant tout le chemin, du simple décalage de lettres au score de crédit calculé sur des données chiffrées. Bravo !

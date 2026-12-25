@@ -1,0 +1,1 @@
+Deux sur trois. L'erreur est une taïpe error : en Python, un objet de type baïtse ne peut pas être modifié.

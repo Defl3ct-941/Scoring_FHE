@@ -1,0 +1,1 @@
+La base par casse conserve la casse, et la comparaison explicite laisse intacts les caractères accentués.

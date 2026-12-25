@@ -1,0 +1,1 @@
+C'est correct parce que x plus k moins k, modulo 26, redonne x : moins k annule k.

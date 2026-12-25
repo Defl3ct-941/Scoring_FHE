@@ -1,0 +1,1 @@
+On déplace la mise au carré après la multiplication, comme dans l'énoncé.

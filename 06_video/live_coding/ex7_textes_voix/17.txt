@@ -1,0 +1,1 @@
+Cela fixe une limite : les valeurs manipulées doivent rester entre moins n sur 2 et n sur 2. Avec un vrai n de 2048 bits, on a largement la place.

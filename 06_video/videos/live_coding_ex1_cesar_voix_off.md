@@ -1,0 +1,45 @@
+# Voix off : Exercice 1 · Le chiffrement de César
+
+Durée : 5 min 31 s. Texte identique aux sous-titres, minuté, pour enregistrer la voix off.
+
+- **0:00** Dans cette vidéo, on résout pas à pas l'exercice 1 de fhe-cli, le chiffrement de César, en justifiant chaque ligne de la correction par l'énoncé.
+- **0:10** Voici le fichier de l'exercice. L'énoncé demande deux fonctions : caesar_encrypt et caesar_decrypt.
+- **0:17** César décale chaque lettre de shift positions dans l'alphabet, en revenant à A après Z : c'est une addition modulo 26.
+- **0:26** Pourquoi commencer par César ? Parce que l'arithmétique modulaire est à la base de Paillier et de CKKS, les schémas étudiés ensuite.
+- **0:36** Trois règles s'ajoutent : chaque lettre garde sa casse, tout ce qui n'est pas une lettre de A à Z est recopié sans modification, et shift peut être négatif ou dépasser 26.
+- **0:48** Sous l'énoncé, les deux fonctions à compléter. La ligne « I AM NOT DONE » indique à fhe-cli que l'exercice est en cours. On la retirera à la fin.
+- **0:58** Avant d'écrire du code, on lance les vérifications avec fhe-cli check ex1.
+- **1:04** Sept vérifications, toutes en échec : les deux fonctions lèvent encore NotImplementedError.
+- **1:11** Leurs noms reprennent l'énoncé : vecteur connu, inverse, non-lettres, bouclage, décalages négatifs et grands, casse, lettres accentuées.
+- **1:21** Le chiffrement de César agit lettre par lettre : le résultat pour une lettre ne dépend pas des autres.
+- **1:28** On crée donc une petite fonction auxiliaire, _shift_char, qui décale un seul caractère. Le tiret bas indique qu'elle est interne au module.
+- **1:38** Il faut d'abord savoir si c est une lettre, et dans quelle casse.
+- **1:44** Pour une minuscule, la base est le code de « a », 97. Pour une majuscule, celui de « A », 65.
+- **1:51** Garder une base par casse, c'est ce qui permet à une minuscule de rester minuscule, et à une majuscule de rester majuscule.
+- **2:00** Tout le reste, espaces, ponctuation, chiffres, est renvoyé sans modification. On écrit ici islower et isupper, la version la plus intuitive. On va voir que c'est un piège.
+- **2:12** Le cœur du chiffrement tient en une ligne. ord(c) moins base donne la position de la lettre, de 0 à 25.
+- **2:19** On ajoute le décalage, puis on garde le reste de la division par 26 : après « z », on revient à « a ».
+- **2:27** Exemple : « x » est en position 23. 23 plus 3 font 26, et 26 modulo 26 donne 0 : la lettre « a ».
+- **2:34** En Python, le reste modulo 26 est toujours compris entre 0 et 25, même pour un nombre négatif : moins 1 modulo 26 donne 25.
+- **2:43** C'est pour cela qu'un décalage négatif ou supérieur à 26 fonctionne sans code supplémentaire.
+- **2:50** Enfin, on rajoute la base et chr retransforme la position en caractère.
+- **2:56** caesar_encrypt applique _shift_char à chaque caractère du texte, puis recolle le tout avec join.
+- **3:03** Pour déchiffrer, on décale dans l'autre sens. Plutôt que de recopier la logique, on appelle caesar_encrypt avec moins shift.
+- **3:12** C'est correct parce que x plus k moins k, modulo 26, redonne x : moins k annule k.
+- **3:18** On relance les vérifications. Cinq sur sept : il reste deux échecs.
+- **3:24** Les deux concernent les caractères qui ne sont pas des lettres de A à Z : « café » est devenu « dbgh » au lieu de « dbgé ».
+- **3:33** La cause : islower renvoie True pour « é », qui est une minuscule au sens d'Unicode. Notre code l'a donc décalé comme une lettre ordinaire.
+- **3:43** C'est exactement le piège signalé à la fin de l'énoncé.
+- **3:47** On remplace islower par une comparaison explicite : « a » inférieur ou égal à c, inférieur ou égal à « z ».
+- **3:55** Python compare les caractères par leur code : seules les 26 lettres de « a » à « z » passent ce test.
+- **4:03** « é », « à » ou « ç » ont un code plus grand : ils tombent dans le else et sont recopiés tels quels. Même correction pour les majuscules.
+- **4:13** Sept sur sept. fhe-cli nous rappelle qu'il reste à retirer la ligne « I AM NOT DONE ».
+- **4:19** On supprime la ligne « I AM NOT DONE ».
+- **4:22** Cette fois, l'exercice est résolu, et la solution de référence est débloquée.
+- **4:28** Comparons avec la solution de référence : même fonction auxiliaire, même comparaison explicite, même formule modulo 26, même déchiffrement par moins shift.
+- **4:40** En résumé, chaque vérification correspond à une ligne précise de la correction.
+- **4:46** Le vecteur connu valide la formule et join, l'inverse valide le déchiffrement par moins shift, et le modulo gère à la fois le bouclage et les décalages négatifs ou grands.
+- **4:58** La base par casse conserve la casse, et la comparaison explicite laisse intacts les caractères accentués.
+- **5:06** Attention : César n'est pas un chiffrement sûr. Il n'existe que 26 décalages, on peut tous les essayer en un instant.
+- **5:14** Mais l'addition modulaire se retrouve dans Paillier, où elle se fait sur des données chiffrées : multiplier deux chiffrés donne un chiffré de la somme des messages.
+- **5:26** Rendez-vous dans l'exercice 2, sur la malléabilité du XOR.

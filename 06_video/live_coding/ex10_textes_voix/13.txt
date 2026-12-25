@@ -1,0 +1,1 @@
+C K K S travaille sur des vecteurs. Même quand il n'y a qu'un seul résultat, dicripte renvoie une liste.

@@ -1,0 +1,1 @@
+C'est une excellente propriété de sécurité. Mais elle interdit tout calcul sur le chiffré : le serveur devrait d'abord déchiffrer les données.

@@ -1,0 +1,1 @@
+Zéro sur deux, avec une taïpe error : on essaie de soustraire un nombre à une liste.

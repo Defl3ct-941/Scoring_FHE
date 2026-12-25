@@ -1,0 +1,1 @@
+C'est pour cela qu'un décalage négatif ou supérieur à 26 fonctionne sans code supplémentaire.

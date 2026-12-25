@@ -1,0 +1,1 @@
+Regardez où se trouve le message : dans l'exposant de g. Or, multiplier deux puissances, c'est additionner leurs exposants.

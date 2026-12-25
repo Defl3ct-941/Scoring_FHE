@@ -1,0 +1,1 @@
+La solution de référence est identique : la formule de chiffrement, celle de déchiffrement, et la correction du signe.

@@ -1,0 +1,1 @@
+Le multiplier est facile. Retrouver p et q à partir de n est réputé très difficile quand n est grand : la sécurité en dépend.

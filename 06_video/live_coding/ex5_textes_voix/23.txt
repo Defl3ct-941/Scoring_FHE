@@ -1,0 +1,1 @@
+En résumé : Euclide étendu fournit l'inverse, à condition que le PGCD soit égal à 1.

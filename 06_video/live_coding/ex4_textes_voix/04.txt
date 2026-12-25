@@ -1,0 +1,1 @@
+Calculer d'abord la puissance entière est impossible en pratique : le nombre intermédiaire serait gigantesque.

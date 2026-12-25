@@ -1,0 +1,1 @@
+Multiplier par k, c'est additionner k fois. On multiplie donc le chiffré par lui-même k fois : c'est une puissance.

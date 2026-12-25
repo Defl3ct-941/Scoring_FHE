@@ -1,0 +1,1 @@
+Notre erreur est dans l'ordre : on met la base au carré avant de l'utiliser. Au premier tour, on multiplie donc déjà par le carré de la base.

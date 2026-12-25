@@ -1,0 +1,1 @@
+Le calcul est pourtant juste : modulo n, moins 5 et n moins 5 sont le même nombre.

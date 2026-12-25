@@ -1,0 +1,1 @@
+En Python, le reste modulo 26 est toujours compris entre 0 et 25, même pour un nombre négatif : moins 1 modulo 26 donne 25.

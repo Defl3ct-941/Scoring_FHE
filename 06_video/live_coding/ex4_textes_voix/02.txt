@@ -1,0 +1,1 @@
+On quitte le chiffrement classique pour les briques mathématiques du chiffrement homomorphe.

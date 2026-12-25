@@ -1,0 +1,1 @@
+Deux octets identiques donnent donc zéro. Retenez ce point : c'est lui qui permettra l'attaque.

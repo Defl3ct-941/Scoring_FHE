@@ -1,0 +1,1 @@
+Étape 1 : on chiffre chaque donnée du client, avec un nouvel aléa à chaque fois.

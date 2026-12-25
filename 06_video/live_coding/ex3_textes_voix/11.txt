@@ -1,0 +1,1 @@
+Si l'exception Invalide Tokène est levée, elle est détectée : on renvoie trou.

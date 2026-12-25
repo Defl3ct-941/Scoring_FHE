@@ -1,0 +1,1 @@
+Leurs noms reprennent l'énoncé : vecteur connu, inverse, non-lettres, bouclage, décalages négatifs et grands, casse, lettres accentuées.

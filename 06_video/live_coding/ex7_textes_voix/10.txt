@@ -1,0 +1,1 @@
+Pour déchiffrer, on élève le chiffré à la puissance lamme. L'aléa disparaît : sa contribution devient égale à 1.

@@ -1,0 +1,1 @@
+Pour une minuscule, la base est le code de a, 97. Pour une majuscule, celui de A, 65.

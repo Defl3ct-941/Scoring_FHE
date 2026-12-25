@@ -1,0 +1,1 @@
+Le PGCD est déjà calculé : s'il est différent de 1, on lève une valiou error, avec un message qui dit pourquoi.
